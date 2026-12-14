@@ -1,0 +1,242 @@
+[
+  {
+    "id": "Z01",
+    "read_through": 1,
+    "question": "Who kept Dorothy cheerful on the gray prairie in Kansas?",
+    "evidence": {
+      "chapter": 1,
+      "word_start": 442,
+      "word_end": 469
+    }
+  },
+  {
+    "id": "Z02",
+    "read_through": 2,
+    "question": "What physical mark did the good witch's kiss leave on Dorothy?",
+    "evidence": {
+      "chapter": 2,
+      "word_start": 1841,
+      "word_end": 1867
+    }
+  },
+  {
+    "id": "Z03",
+    "read_through": 3,
+    "question": "What did the Scarecrow first hope to obtain by accompanying Dorothy to the city?",
+    "evidence": {
+      "chapter": 3,
+      "word_start": 1644,
+      "word_end": 1665
+    }
+  },
+  {
+    "id": "Z04",
+    "read_through": 4,
+    "question": "According to the old crow, what was the only thing worth having?",
+    "evidence": {
+      "chapter": 4,
+      "word_start": 963,
+      "word_end": 1019
+    }
+  },
+  {
+    "id": "Z05",
+    "read_through": 5,
+    "question": "Where did the motionless Woodman tell Dorothy to find the oil can?",
+    "evidence": {
+      "chapter": 5,
+      "word_start": 423,
+      "word_end": 469
+    }
+  },
+  {
+    "id": "Z06",
+    "read_through": 6,
+    "question": "How did Dorothy defend Toto when the Lion tried to bite him?",
+    "evidence": {
+      "chapter": 6,
+      "word_start": 371,
+      "word_end": 403
+    }
+  },
+  {
+    "id": "Z07",
+    "read_through": 7,
+    "question": "How did the companions stop the Kalidahs from following them across the ditch?",
+    "evidence": {
+      "chapter": 7,
+      "word_start": 1404,
+      "word_end": 1461
+    }
+  },
+  {
+    "id": "Z08",
+    "read_through": 8,
+    "question": "Why was breathing in the poppy field dangerous?",
+    "evidence": {
+      "chapter": 8,
+      "word_start": 1417,
+      "word_end": 1457
+    }
+  },
+  {
+    "id": "Z09",
+    "read_through": 9,
+    "question": "What did the Woodman use to make the four wheels of the rescue cart?",
+    "evidence": {
+      "chapter": 9,
+      "word_start": 856,
+      "word_end": 898
+    }
+  },
+  {
+    "id": "Z10",
+    "read_through": 10,
+    "question": "What reason did the gatekeeper give for requiring everyone to wear spectacles?",
+    "evidence": {
+      "chapter": 10,
+      "word_start": 1696,
+      "word_end": 1723
+    }
+  },
+  {
+    "id": "Z11",
+    "read_through": 11,
+    "question": "In what form did Oz appear to the Scarecrow during his private audience?",
+    "evidence": {
+      "chapter": 11,
+      "word_start": 2085,
+      "word_end": 2123
+    }
+  },
+  {
+    "id": "Z12",
+    "read_through": 12,
+    "question": "How did Dorothy clean up after the Wicked Witch melted?",
+    "evidence": {
+      "chapter": 12,
+      "word_start": 3561,
+      "word_end": 3614
+    }
+  },
+  {
+    "id": "Z13",
+    "read_through": 13,
+    "question": "Which tradespeople did Dorothy ask to repair the Tin Woodman?",
+    "evidence": {
+      "chapter": 13,
+      "word_start": 322,
+      "word_end": 369
+    }
+  },
+  {
+    "id": "Z14",
+    "read_through": 14,
+    "question": "For whom was the Golden Cap originally made as a wedding gift?",
+    "evidence": {
+      "chapter": 14,
+      "word_start": 1565,
+      "word_end": 1605
+    }
+  },
+  {
+    "id": "Z15",
+    "read_through": 15,
+    "question": "In which city was the man claiming to be the Wizard born?",
+    "evidence": {
+      "chapter": 15,
+      "word_start": 1590,
+      "word_end": 1595
+    }
+  },
+  {
+    "id": "Z16",
+    "read_through": 16,
+    "question": "What was the Woodman's new heart made of and what was it filled with?",
+    "evidence": {
+      "chapter": 16,
+      "word_start": 507,
+      "word_end": 522
+    }
+  },
+  {
+    "id": "Z17",
+    "read_through": 17,
+    "question": "What distracted Toto while Dorothy was trying to catch the balloon?",
+    "evidence": {
+      "chapter": 17,
+      "word_start": 941,
+      "word_end": 982
+    }
+  },
+  {
+    "id": "Z18",
+    "read_through": 18,
+    "question": "Which direction did the Scarecrow recommend traveling to find Glinda?",
+    "evidence": {
+      "chapter": 18,
+      "word_start": 937,
+      "word_end": 967
+    }
+  },
+  {
+    "id": "Z19",
+    "read_through": 19,
+    "question": "How did the Tin Woodman get past the first of the fighting trees?",
+    "evidence": {
+      "chapter": 19,
+      "word_start": 796,
+      "word_end": 839
+    }
+  },
+  {
+    "id": "Z20",
+    "read_through": 20,
+    "question": "What would happen to the little china Princess if she left her country?",
+    "evidence": {
+      "chapter": 20,
+      "word_start": 1259,
+      "word_end": 1299
+    }
+  },
+  {
+    "id": "Z21",
+    "read_through": 21,
+    "question": "What weakness did the Lion spot in the giant spider's anatomy?",
+    "evidence": {
+      "chapter": 21,
+      "word_start": 736,
+      "word_end": 782
+    }
+  },
+  {
+    "id": "Z22",
+    "read_through": 22,
+    "question": "Who carried the party past the Hammer-Heads and over the hill?",
+    "evidence": {
+      "chapter": 22,
+      "word_start": 544,
+      "word_end": 582
+    }
+  },
+  {
+    "id": "Z23",
+    "read_through": 23,
+    "question": "How many times did Dorothy strike the heels of her shoes together to leave?",
+    "evidence": {
+      "chapter": 23,
+      "word_start": 1074,
+      "word_end": 1101
+    }
+  },
+  {
+    "id": "Z24",
+    "read_through": 24,
+    "question": "What gardening task was Aunt Em about to do when she saw Dorothy returning?",
+    "evidence": {
+      "chapter": 24,
+      "word_start": 0,
+      "word_end": 23
+    }
+  }
+]

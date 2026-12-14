@@ -1,0 +1,362 @@
+[
+  {
+    "id": "A01",
+    "read_through": 1,
+    "question": "What made the rabbit unusual enough for Alice to chase him?",
+    "evidence": {
+      "chapter": 1,
+      "word_start": 169,
+      "word_end": 209
+    }
+  },
+  {
+    "id": "A02",
+    "read_through": 1,
+    "question": "What was supposed to be inside the jar Alice picked up while falling?",
+    "evidence": {
+      "chapter": 1,
+      "word_start": 402,
+      "word_end": 441
+    }
+  },
+  {
+    "id": "A03",
+    "read_through": 1,
+    "question": "Why couldn't Alice open the tiny door after shrinking?",
+    "evidence": {
+      "chapter": 1,
+      "word_start": 1799,
+      "word_end": 1841
+    }
+  },
+  {
+    "id": "A04",
+    "read_through": 2,
+    "question": "What did the frightened Rabbit leave behind as he ran away?",
+    "evidence": {
+      "chapter": 2,
+      "word_start": 455,
+      "word_end": 480
+    }
+  },
+  {
+    "id": "A05",
+    "read_through": 2,
+    "question": "What object caused Alice to keep getting smaller in the hall?",
+    "evidence": {
+      "chapter": 2,
+      "word_start": 1079,
+      "word_end": 1118
+    }
+  },
+  {
+    "id": "A06",
+    "read_through": 2,
+    "question": "What was the source of the first French phrase Alice tried on the Mouse?",
+    "evidence": {
+      "chapter": 2,
+      "word_start": 1618,
+      "word_end": 1643
+    }
+  },
+  {
+    "id": "A07",
+    "read_through": 3,
+    "question": "Whose conquest did the Mouse bring up to help the group dry off?",
+    "evidence": {
+      "chapter": 3,
+      "word_start": 221,
+      "word_end": 246
+    }
+  },
+  {
+    "id": "A08",
+    "read_through": 3,
+    "question": "Who did the Dodo finally declare the winner of the race?",
+    "evidence": {
+      "chapter": 3,
+      "word_start": 782,
+      "word_end": 791
+    }
+  },
+  {
+    "id": "A09",
+    "read_through": 3,
+    "question": "What prize did Alice herself receive from the Dodo?",
+    "evidence": {
+      "chapter": 3,
+      "word_start": 927,
+      "word_end": 961
+    }
+  },
+  {
+    "id": "A10",
+    "read_through": 4,
+    "question": "What name did the Rabbit use when he mistook Alice for his servant?",
+    "evidence": {
+      "chapter": 4,
+      "word_start": 123,
+      "word_end": 164
+    }
+  },
+  {
+    "id": "A11",
+    "read_through": 4,
+    "question": "Who was ordered to enter the house through the chimney?",
+    "evidence": {
+      "chapter": 4,
+      "word_start": 1545,
+      "word_end": 1568
+    }
+  },
+  {
+    "id": "A12",
+    "read_through": 4,
+    "question": "What did the stones on the floor of the Rabbit's house turn into?",
+    "evidence": {
+      "chapter": 4,
+      "word_start": 1943,
+      "word_end": 1970
+    }
+  },
+  {
+    "id": "A13",
+    "read_through": 5,
+    "question": "Which poem did the Caterpillar ask Alice to recite?",
+    "evidence": {
+      "chapter": 5,
+      "word_start": 489,
+      "word_end": 498
+    }
+  },
+  {
+    "id": "A14",
+    "read_through": 5,
+    "question": "How would eating opposite sides of the mushroom affect Alice's size?",
+    "evidence": {
+      "chapter": 5,
+      "word_start": 1050,
+      "word_end": 1066
+    }
+  },
+  {
+    "id": "A15",
+    "read_through": 5,
+    "question": "What physical feature made the Pigeon reject Alice's claim to be a girl?",
+    "evidence": {
+      "chapter": 5,
+      "word_start": 1784,
+      "word_end": 1814
+    }
+  },
+  {
+    "id": "A16",
+    "read_through": 6,
+    "question": "Which ingredient does Alice think the cook has overused in the soup?",
+    "evidence": {
+      "chapter": 6,
+      "word_start": 695,
+      "word_end": 715
+    }
+  },
+  {
+    "id": "A17",
+    "read_through": 6,
+    "question": "What animal did Alice finally realize she was carrying out of the house?",
+    "evidence": {
+      "chapter": 6,
+      "word_start": 1772,
+      "word_end": 1802
+    }
+  },
+  {
+    "id": "A18",
+    "read_through": 6,
+    "question": "Which part of the Cheshire Cat stayed visible the longest?",
+    "evidence": {
+      "chapter": 6,
+      "word_start": 2497,
+      "word_end": 2532
+    }
+  },
+  {
+    "id": "A19",
+    "read_through": 7,
+    "question": "What did the March Hare put into the mechanism of the Hatter's watch?",
+    "evidence": {
+      "chapter": 7,
+      "word_start": 550,
+      "word_end": 573
+    }
+  },
+  {
+    "id": "A20",
+    "read_through": 7,
+    "question": "What hour is it perpetually for the people at the tea table?",
+    "evidence": {
+      "chapter": 7,
+      "word_start": 1237,
+      "word_end": 1264
+    }
+  },
+  {
+    "id": "A21",
+    "read_through": 7,
+    "question": "What kind of well did the three sisters live in, according to the Dormouse?",
+    "evidence": {
+      "chapter": 7,
+      "word_start": 1692,
+      "word_end": 1712
+    }
+  },
+  {
+    "id": "A22",
+    "read_through": 8,
+    "question": "What mistake were the gardeners trying to hide with their paint?",
+    "evidence": {
+      "chapter": 8,
+      "word_start": 235,
+      "word_end": 266
+    }
+  },
+  {
+    "id": "A23",
+    "read_through": 8,
+    "question": "What did the players use as balls and mallets in the Queen's game?",
+    "evidence": {
+      "chapter": 8,
+      "word_start": 1224,
+      "word_end": 1262
+    }
+  },
+  {
+    "id": "A24",
+    "read_through": 8,
+    "question": "Why did the executioner object to the order concerning the Cat?",
+    "evidence": {
+      "chapter": 8,
+      "word_start": 2351,
+      "word_end": 2383
+    }
+  },
+  {
+    "id": "A25",
+    "read_through": 9,
+    "question": "What do mustard and flamingoes have in common according to the Duchess?",
+    "evidence": {
+      "chapter": 9,
+      "word_start": 487,
+      "word_end": 509
+    }
+  },
+  {
+    "id": "A26",
+    "read_through": 9,
+    "question": "Why did the Mock Turtle call his schoolmaster a Tortoise?",
+    "evidence": {
+      "chapter": 9,
+      "word_start": 1716,
+      "word_end": 1728
+    }
+  },
+  {
+    "id": "A27",
+    "read_through": 9,
+    "question": "How did the Gryphon explain the name of the school lessons?",
+    "evidence": {
+      "chapter": 9,
+      "word_start": 2271,
+      "word_end": 2289
+    }
+  },
+  {
+    "id": "A28",
+    "read_through": 10,
+    "question": "What do the dancers throw out to sea in the quadrille?",
+    "evidence": {
+      "chapter": 10,
+      "word_start": 223,
+      "word_end": 253
+    }
+  },
+  {
+    "id": "A29",
+    "read_through": 10,
+    "question": "In the first dance song, why does the fish want the snail to speed up?",
+    "evidence": {
+      "chapter": 10,
+      "word_start": 432,
+      "word_end": 458
+    }
+  },
+  {
+    "id": "A30",
+    "read_through": 10,
+    "question": "What color is the food praised in the Mock Turtle's final song?",
+    "evidence": {
+      "chapter": 10,
+      "word_start": 1905,
+      "word_end": 1916
+    }
+  },
+  {
+    "id": "A31",
+    "read_through": 11,
+    "question": "Why were the jurors writing their own names before the trial started?",
+    "evidence": {
+      "chapter": 11,
+      "word_start": 350,
+      "word_end": 373
+    }
+  },
+  {
+    "id": "A32",
+    "read_through": 11,
+    "question": "Why did Alice take a writing instrument from a juror?",
+    "evidence": {
+      "chapter": 11,
+      "word_start": 481,
+      "word_end": 522
+    }
+  },
+  {
+    "id": "A33",
+    "read_through": 11,
+    "question": "What did the nervous Hatter bite by accident while giving evidence?",
+    "evidence": {
+      "chapter": 11,
+      "word_start": 919,
+      "word_end": 949
+    }
+  },
+  {
+    "id": "A34",
+    "read_through": 12,
+    "question": "According to the King's rule number 42, who must leave the court?",
+    "evidence": {
+      "chapter": 12,
+      "word_start": 474,
+      "word_end": 500
+    }
+  },
+  {
+    "id": "A35",
+    "read_through": 12,
+    "question": "What missing detail did the Knave cite to deny writing the document?",
+    "evidence": {
+      "chapter": 12,
+      "word_start": 768,
+      "word_end": 794
+    }
+  },
+  {
+    "id": "A36",
+    "read_through": 12,
+    "question": "What was Alice's sister brushing off her face when she woke up?",
+    "evidence": {
+      "chapter": 12,
+      "word_start": 1581,
+      "word_end": 1620
+    }
+  }
+]

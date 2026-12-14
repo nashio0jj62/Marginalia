@@ -1,0 +1,23 @@
+# Local application state, models, user content and submission materials
+.data/
+.runtime/
+.venv/
+.env*
+*.sqlite*
+*.db*
+*.txt
+!requirements.txt
+*.pdf
+*.epub
+*.fb2
+*.mp4
+*.webm
+*.wav
+*.zip
+*.log
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+playwright-report/
+.DS_Store

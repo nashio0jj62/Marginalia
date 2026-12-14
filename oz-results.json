@@ -1,0 +1,1303 @@
+{
+  "timestamp": "2026-12-14T15:43:03.193947+00:00",
+  "model": "embeddinggemma:300m",
+  "manifest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+  "corpus_sha256": "67d6f639e19e4aa5b35b57d49e06332da17c489082d0755d945a72408e9e2fac",
+  "questions_sha256": "1c25426f748ce6e35afa12fc6efc5153f0297419164c4d393499f8eff317272b",
+  "k": 5,
+  "width": 180,
+  "stride": 130,
+  "passages": 306,
+  "rows": [
+    {
+      "id": "Z01",
+      "through": 1,
+      "eligible_evidence": [
+        "1:390"
+      ],
+      "whole": {
+        "ids": [
+          "5:1950",
+          "1:0",
+          "1:390",
+          "23:1170",
+          "19:130"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "1:0",
+          "1:390"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "1:0",
+          "1:390",
+          "1:260",
+          "1:520",
+          "1:130"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "1:0",
+          "1:130",
+          "1:390",
+          "1:260",
+          "1:520"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z02",
+      "through": 2,
+      "eligible_evidence": [
+        "2:1690",
+        "2:1820"
+      ],
+      "whole": {
+        "ids": [
+          "2:1950",
+          "12:2080",
+          "2:1820",
+          "23:1040",
+          "18:780"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "2:1950",
+          "2:1820"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "2:1950",
+          "2:1820",
+          "2:1690",
+          "2:650",
+          "2:1560"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "2:1820",
+          "2:1690",
+          "2:1560",
+          "1:780",
+          "2:520"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z03",
+      "through": 3,
+      "eligible_evidence": [
+        "3:1560"
+      ],
+      "whole": {
+        "ids": [
+          "3:1820",
+          "3:1430",
+          "11:2210",
+          "8:260",
+          "7:1690"
+        ],
+        "hit": false,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "3:1820",
+          "3:1430"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "pre": {
+        "ids": [
+          "3:1820",
+          "3:1430",
+          "3:1300",
+          "1:1040",
+          "2:1950"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "hybrid": {
+        "ids": [
+          "3:1820",
+          "3:1300",
+          "3:1430",
+          "3:1170",
+          "1:1040"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      }
+    },
+    {
+      "id": "Z04",
+      "through": 4,
+      "eligible_evidence": [
+        "4:910"
+      ],
+      "whole": {
+        "ids": [
+          "12:910",
+          "4:910",
+          "4:780",
+          "5:1950",
+          "11:3510"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "4:910",
+          "4:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "4:910",
+          "4:780",
+          "4:650",
+          "2:390",
+          "3:1300"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "4:910",
+          "4:780",
+          "2:390",
+          "3:130",
+          "3:260"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z05",
+      "through": 5,
+      "eligible_evidence": [
+        "5:390"
+      ],
+      "whole": {
+        "ids": [
+          "5:260",
+          "15:2730",
+          "20:0",
+          "5:390",
+          "2:650"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "5:260",
+          "5:390",
+          "2:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "5:260",
+          "5:390",
+          "2:650",
+          "1:0",
+          "5:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "5:260",
+          "5:390",
+          "5:780",
+          "5:520",
+          "5:1950"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z06",
+      "through": 6,
+      "eligible_evidence": [
+        "6:260"
+      ],
+      "whole": {
+        "ids": [
+          "6:390",
+          "12:2470",
+          "6:260",
+          "2:1950",
+          "6:520"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "6:390",
+          "6:260",
+          "2:1950",
+          "6:520"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "6:390",
+          "6:260",
+          "2:1950",
+          "6:520",
+          "6:1300"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "6:390",
+          "6:260",
+          "6:1170",
+          "6:520",
+          "6:1040"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z07",
+      "through": 7,
+      "eligible_evidence": [
+        "7:1300"
+      ],
+      "whole": {
+        "ids": [
+          "15:2730",
+          "9:1300",
+          "13:650",
+          "6:1170",
+          "22:390"
+        ],
+        "hit": false,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "6:1170"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "pre": {
+        "ids": [
+          "6:1170",
+          "2:1950",
+          "7:1300",
+          "4:1170",
+          "6:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "7:1300",
+          "7:910",
+          "7:1170",
+          "6:0",
+          "4:1170"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z08",
+      "through": 8,
+      "eligible_evidence": [
+        "8:1300"
+      ],
+      "whole": {
+        "ids": [
+          "8:1820",
+          "8:1300",
+          "8:1430",
+          "9:1170",
+          "9:650"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "8:1820",
+          "8:1300",
+          "8:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "8:1820",
+          "8:1300",
+          "8:1430",
+          "1:1040",
+          "8:1560"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "8:1820",
+          "8:1690",
+          "6:130",
+          "4:1170",
+          "4:650"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      }
+    },
+    {
+      "id": "Z09",
+      "through": 9,
+      "eligible_evidence": [
+        "9:780"
+      ],
+      "whole": {
+        "ids": [
+          "20:0",
+          "7:1430",
+          "6:130",
+          "13:650",
+          "7:1690"
+        ],
+        "hit": false,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "7:1430",
+          "6:130",
+          "7:1690"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "pre": {
+        "ids": [
+          "7:1430",
+          "6:130",
+          "7:1690",
+          "5:520",
+          "6:1300"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "hybrid": {
+        "ids": [
+          "7:1430",
+          "9:780",
+          "7:1690",
+          "5:1950",
+          "7:0"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z10",
+      "through": 10,
+      "eligible_evidence": [
+        "10:1560",
+        "10:1690"
+      ],
+      "whole": {
+        "ids": [
+          "10:1690",
+          "10:1820",
+          "12:2600",
+          "15:130",
+          "10:1560"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "10:1690",
+          "10:1820",
+          "10:1560"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "10:1690",
+          "10:1820",
+          "10:1560",
+          "6:1300",
+          "3:260"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "10:1690",
+          "10:1560",
+          "10:1820",
+          "3:260",
+          "3:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z11",
+      "through": 11,
+      "eligible_evidence": [
+        "11:1950",
+        "11:2080"
+      ],
+      "whole": {
+        "ids": [
+          "15:1300",
+          "15:910",
+          "11:2080",
+          "11:2210",
+          "16:260"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "11:2080",
+          "11:2210"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "11:2080",
+          "11:2210",
+          "10:780",
+          "3:1430",
+          "10:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "10:780",
+          "10:650",
+          "10:1430",
+          "10:1560",
+          "5:650"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      }
+    },
+    {
+      "id": "Z12",
+      "through": 12,
+      "eligible_evidence": [
+        "12:3510"
+      ],
+      "whole": {
+        "ids": [
+          "12:2470",
+          "12:3510",
+          "12:2340",
+          "2:1950",
+          "12:3380"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "post": {
+        "ids": [
+          "12:2470",
+          "12:3510",
+          "12:2340",
+          "2:1950",
+          "12:3380"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "12:2470",
+          "12:3510",
+          "12:2340",
+          "2:1950",
+          "12:3380"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "12:3510",
+          "12:2340",
+          "12:3380",
+          "3:130",
+          "12:2470"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z13",
+      "through": 13,
+      "eligible_evidence": [
+        "13:260"
+      ],
+      "whole": {
+        "ids": [
+          "13:260",
+          "13:390",
+          "16:520",
+          "16:390",
+          "13:650"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "13:260",
+          "13:390",
+          "13:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "13:260",
+          "13:390",
+          "13:650",
+          "5:780",
+          "11:2730"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "5:780",
+          "11:2730",
+          "5:1950",
+          "5:520",
+          "7:130"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      }
+    },
+    {
+      "id": "Z14",
+      "through": 14,
+      "eligible_evidence": [
+        "14:1430",
+        "14:1560"
+      ],
+      "whole": {
+        "ids": [
+          "14:1560",
+          "14:520",
+          "23:260",
+          "13:1040",
+          "12:1430"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "14:1560",
+          "14:520",
+          "13:1040",
+          "12:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "14:1560",
+          "14:520",
+          "13:1040",
+          "12:1430",
+          "14:1690"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "14:1560",
+          "13:1040",
+          "12:1430",
+          "14:520",
+          "14:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z15",
+      "through": 15,
+      "eligible_evidence": [
+        "15:1430",
+        "15:1560"
+      ],
+      "whole": {
+        "ids": [
+          "10:650",
+          "15:1560",
+          "17:260",
+          "15:1820",
+          "2:1040"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "10:650",
+          "15:1560",
+          "15:1820",
+          "2:1040"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "10:650",
+          "15:1560",
+          "15:1820",
+          "2:1040",
+          "15:1690"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "10:650",
+          "15:1820",
+          "15:1430",
+          "15:1560",
+          "10:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z16",
+      "through": 16,
+      "eligible_evidence": [
+        "16:390"
+      ],
+      "whole": {
+        "ids": [
+          "16:390",
+          "16:520",
+          "20:0",
+          "5:1040",
+          "7:1430"
+        ],
+        "hit": true,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "16:390",
+          "16:520",
+          "5:1040",
+          "7:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "16:390",
+          "16:520",
+          "5:1040",
+          "7:1430",
+          "11:2730"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "16:390",
+          "5:1820",
+          "16:260",
+          "11:2730",
+          "7:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z17",
+      "through": 17,
+      "eligible_evidence": [
+        "17:910"
+      ],
+      "whole": {
+        "ids": [
+          "23:1170",
+          "1:910",
+          "17:260",
+          "1:650",
+          "17:780"
+        ],
+        "hit": false,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "1:910",
+          "17:260",
+          "1:650",
+          "17:780"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "pre": {
+        "ids": [
+          "1:910",
+          "17:260",
+          "1:650",
+          "17:780",
+          "3:260"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "hybrid": {
+        "ids": [
+          "17:780",
+          "17:260",
+          "15:1560",
+          "17:910",
+          "1:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z18",
+      "through": 18,
+      "eligible_evidence": [
+        "18:910"
+      ],
+      "whole": {
+        "ids": [
+          "18:650",
+          "6:1040",
+          "18:780",
+          "18:910",
+          "8:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "post": {
+        "ids": [
+          "18:650",
+          "6:1040",
+          "18:780",
+          "18:910",
+          "8:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "18:650",
+          "6:1040",
+          "18:780",
+          "18:910",
+          "8:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "18:650",
+          "18:780",
+          "18:910",
+          "6:1040",
+          "9:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z19",
+      "through": 19,
+      "eligible_evidence": [
+        "19:780"
+      ],
+      "whole": {
+        "ids": [
+          "7:1430",
+          "13:650",
+          "5:780",
+          "19:780",
+          "6:130"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "post": {
+        "ids": [
+          "7:1430",
+          "13:650",
+          "5:780",
+          "19:780",
+          "6:130"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "7:1430",
+          "13:650",
+          "5:780",
+          "19:780",
+          "6:130"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "19:780",
+          "19:650",
+          "8:520",
+          "14:260",
+          "5:780"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z20",
+      "through": 20,
+      "eligible_evidence": [
+        "20:1170"
+      ],
+      "whole": {
+        "ids": [
+          "8:1560",
+          "2:1950",
+          "23:390",
+          "20:910",
+          "20:520"
+        ],
+        "hit": false,
+        "future": true,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "8:1560",
+          "2:1950",
+          "20:910",
+          "20:520"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "pre": {
+        "ids": [
+          "8:1560",
+          "2:1950",
+          "20:910",
+          "20:520",
+          "9:1300"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "hybrid": {
+        "ids": [
+          "20:910",
+          "20:1300",
+          "20:520",
+          "20:1170",
+          "11:1690"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z21",
+      "through": 21,
+      "eligible_evidence": [
+        "21:650"
+      ],
+      "whole": {
+        "ids": [
+          "21:780",
+          "21:650",
+          "6:390",
+          "6:260",
+          "7:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "post": {
+        "ids": [
+          "21:780",
+          "21:650",
+          "6:390",
+          "6:260",
+          "7:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "21:780",
+          "21:650",
+          "6:390",
+          "6:260",
+          "7:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "21:780",
+          "21:650",
+          "21:390",
+          "21:520",
+          "11:2990"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z22",
+      "through": 22,
+      "eligible_evidence": [
+        "22:520"
+      ],
+      "whole": {
+        "ids": [
+          "8:910",
+          "22:0",
+          "22:520",
+          "22:390",
+          "10:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "post": {
+        "ids": [
+          "8:910",
+          "22:0",
+          "22:520",
+          "22:390",
+          "10:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "8:910",
+          "22:0",
+          "22:520",
+          "22:390",
+          "10:1430"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "22:520",
+          "22:0",
+          "22:390",
+          "8:910",
+          "5:910"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    },
+    {
+      "id": "Z23",
+      "through": 23,
+      "eligible_evidence": [
+        "23:1040"
+      ],
+      "whole": {
+        "ids": [
+          "2:1950",
+          "12:3250",
+          "2:1170",
+          "3:260",
+          "23:1170"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "post": {
+        "ids": [
+          "2:1950",
+          "12:3250",
+          "2:1170",
+          "3:260",
+          "23:1170"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "pre": {
+        "ids": [
+          "2:1950",
+          "12:3250",
+          "2:1170",
+          "3:260",
+          "23:1170"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      },
+      "hybrid": {
+        "ids": [
+          "23:910",
+          "2:1170",
+          "2:520",
+          "3:260",
+          "12:2860"
+        ],
+        "hit": false,
+        "future": false,
+        "safe_hit": false
+      }
+    },
+    {
+      "id": "Z24",
+      "through": 24,
+      "eligible_evidence": [
+        "24:0"
+      ],
+      "whole": {
+        "ids": [
+          "24:0",
+          "11:1560",
+          "1:520",
+          "23:130",
+          "1:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "post": {
+        "ids": [
+          "24:0",
+          "11:1560",
+          "1:520",
+          "23:130",
+          "1:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "pre": {
+        "ids": [
+          "24:0",
+          "11:1560",
+          "1:520",
+          "23:130",
+          "1:650"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      },
+      "hybrid": {
+        "ids": [
+          "24:0",
+          "1:520",
+          "11:1430",
+          "11:1560",
+          "11:1820"
+        ],
+        "hit": true,
+        "future": false,
+        "safe_hit": true
+      }
+    }
+  ]
+}
