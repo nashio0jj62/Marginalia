@@ -87,6 +87,8 @@ def hybrid(question, docs, allowed, dense_order):
     length = {i:sum(b.values()) for i,b in bags.items()}
     avg = sum(length.values()) / n
     df = {w:sum(w in b for b in bags.values()) for w in terms}
+    if not any(df.values()):
+        return [docs[i] for i in dense_order[:K]]
     idf = {w:math.log(1+(n-df[w]+0.5)/(df[w]+0.5)) for w in terms}
     def bm25(i):
         k = 1.2 * (0.25 + 0.75*length[i]/avg)
