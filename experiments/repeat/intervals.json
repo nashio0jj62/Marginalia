@@ -1,0 +1,98 @@
+{
+  "pilot": {
+    "safe_hit": {
+      "change_pp": [
+        45.0,
+        71.667
+      ],
+      "above_30_percent_pp": [
+        32.833,
+        67.5
+      ]
+    },
+    "hit": {
+      "change_pp": [
+        3.333,
+        26.667
+      ],
+      "above_30_percent_pp": [
+        -20.667,
+        10.333
+      ]
+    },
+    "pre_to_hybrid": {
+      "change_pp": [
+        -5.0,
+        20.0
+      ],
+      "above_30_percent_pp": [
+        -31.5,
+        -0.5
+      ]
+    }
+  },
+  "application": {
+    "safe_hit": {
+      "change_pp": [
+        45.0,
+        71.667
+      ],
+      "above_30_percent_pp": [
+        32.833,
+        67.5
+      ]
+    },
+    "hit": {
+      "change_pp": [
+        3.333,
+        26.667
+      ],
+      "above_30_percent_pp": [
+        -20.667,
+        10.333
+      ]
+    },
+    "pre_to_hybrid": {
+      "change_pp": [
+        -6.667,
+        16.667
+      ],
+      "above_30_percent_pp": [
+        -32.167,
+        -4.333
+      ]
+    }
+  },
+  "treasure": {
+    "safe_hit": {
+      "change_pp": [
+        41.667,
+        91.667
+      ],
+      "above_30_percent_pp": [
+        41.667,
+        91.667
+      ]
+    },
+    "hit": {
+      "change_pp": [
+        25.0,
+        75.0
+      ],
+      "above_30_percent_pp": [
+        14.167,
+        75.0
+      ]
+    },
+    "pre_to_hybrid": {
+      "change_pp": [
+        -8.333,
+        58.333
+      ],
+      "above_30_percent_pp": [
+        -25.833,
+        50.833
+      ]
+    }
+  }
+}

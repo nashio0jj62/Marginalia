@@ -1,10 +1,11 @@
 """Turn local editions into ordered reading units, preserving original punctuation."""
+
 import base64
+import posixpath
+import re
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
-import posixpath
-import re
 from urllib.parse import unquote
 from zipfile import ZipFile
 
@@ -16,7 +17,9 @@ from pypdf import PdfReader
 from pilot import STRIDE, WIDTH
 
 WORD = re.compile(r"[^\W_]+")
-NUMBER = r"(?:\d+|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[а-яё]+)"
+NUMBER = (
+    r"(?:\d+|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[а-яё]+)"
+)
 HEADING = re.compile(
     rf"(?im)^[ \t]*(?:(?:chapter|глава|часть|part|book|книга)[ \t]+{NUMBER}\b[^\n]{{0,100}}"
     r"|(?:prologue|epilogue|пролог|эпилог)\b.{0,60}|(?:[IVXLCDM]+|\d+)[.)]?)[ \t]*$"
@@ -44,17 +47,20 @@ def split_text(text):
         matches = [m for m in matches if not re.fullmatch(r"[\dIVXLCDM]+[.)]?", m[0].strip())]
     # Some editions repeat a compact contents list before the full headings.
     if re.search(r"(?im)^\s*(contents|оглавление|содержание)\s*$", text):
-        first = [i for i, m in enumerate(matches) if re.match(
-            r"(?i)(chapter|глава)\s+(i|1|one|первая)\b", m[0].strip())]
+        first = [
+            i
+            for i, m in enumerate(matches)
+            if re.match(r"(?i)(chapter|глава)\s+(i|1|one|первая)\b", m[0].strip())
+        ]
         if len(first) > 1:
-            matches = matches[first[1]:]
+            matches = matches[first[1] :]
         elif any(m[0] == "I" for m in matches):
-            matches = matches[next(i for i,m in enumerate(matches) if m[0] == "I"):]
+            matches = matches[next(i for i, m in enumerate(matches) if m[0] == "I") :]
     if not matches:
         return [text.strip()] if text.strip() else []
     chapters = []
     for i, m in enumerate(matches):
-        part = text[m.end():matches[i + 1].start() if i+1 < len(matches) else len(text)]
+        part = text[m.end() : matches[i + 1].start() if i + 1 < len(matches) else len(text)]
         # Remove a standalone heading subtitle, as in the research editions.
         if re.fullmatch(r"(?i)(?:chapter\s+)?[IVXLCDM]+\.?", m[0].strip()):
             part = re.sub(r"^\n[^\n.!]{1,95}\n[ \t]*\n", "\n", part)
@@ -73,7 +79,7 @@ def read_txt(data, name):
             raw = data.decode("cp1251")
     if "\x00" in raw:
         raise ValueError("Use a plain text file encoded in UTF-8, UTF-16 or Windows-1251.")
-    metadata = {k.lower():v.strip() for k,v in META.findall(raw[:2000])}
+    metadata = {k.lower(): v.strip() for k, v in META.findall(raw[:2000])}
     byline = re.search(r"(?im)^([^\n]{1,120})\n\s*by[ \t]+([^\n]{1,100})", raw[:1000])
     title = metadata.get("title") or metadata.get("название") or (byline[1] if byline else name)
     author = metadata.get("author") or metadata.get("автор") or (byline[2] if byline else "")
@@ -88,37 +94,54 @@ def read_epub(data, name):
         path = container.find(".//{*}rootfile").attrib["full-path"]
         package = fromstring(archive.read(path))
         root = posixpath.dirname(path)
-        items = {e.attrib["id"]:e for e in package.findall(".//{*}manifest/{*}item")}
+        items = {e.attrib["id"]: e for e in package.findall(".//{*}manifest/{*}item")}
+
         def file(item):
             href = unquote(item.attrib["href"].split("#")[0])
             return archive.read(posixpath.normpath(posixpath.join(root, href)))
-        cover_id = next((e.get("content") for e in package.findall(".//{*}meta")
-                         if e.get("name") == "cover"), None)
-        cover = next((file(item) for key, item in items.items()
-                      if key == cover_id or "cover-image" in item.get("properties","")), None)
+
+        cover_id = next(
+            (e.get("content") for e in package.findall(".//{*}meta") if e.get("name") == "cover"),
+            None,
+        )
+        cover = next(
+            (
+                file(item)
+                for key, item in items.items()
+                if key == cover_id or "cover-image" in item.get("properties", "")
+            ),
+            None,
+        )
         chapters = []
         for ref in package.findall(".//{*}spine/{*}itemref"):
             item = items[ref.attrib["idref"]]
-            if ref.get("linear") == "no" or "nav" in item.get("properties","").split():
+            if ref.get("linear") == "no" or "nav" in item.get("properties", "").split():
                 continue
             html = BeautifulSoup(file(item), "html.parser", from_encoding="utf-8")
-            for tag in html.select("nav, script, style, head, aside"):
+            for tag in html.select(
+                "nav, script, style, head, aside, .pg-boilerplate, "
+                "[epub\\:type~='titlepage'], [epub\\:type~='toc']"
+            ):
                 tag.decompose()
-            blocks = html.find_all(["h1","h2","h3","p"])
+            blocks = html.find_all(["h1", "h2", "h3", "p"])
             body = []
             for block in blocks:
                 if block.name.startswith("h"):
                     if body:
                         chapters.append("\n\n".join(body))
                         body = []
-                elif line := block.get_text("",strip=False).strip():
+                elif line := block.get_text("", strip=False).strip():
                     body.append(line)
             if body:
                 chapters.append("\n\n".join(body))
             if not blocks:
-                chapters.extend(split_text(html.get_text("\n",strip=True)))
-        return Book(package.findtext(".//{*}title") or name,
-                    package.findtext(".//{*}creator") or "", chapters, cover=cover)
+                chapters.extend(split_text(html.get_text("\n", strip=True)))
+        return Book(
+            package.findtext(".//{*}title") or name,
+            package.findtext(".//{*}creator") or "",
+            chapters,
+            cover=cover,
+        )
 
 
 def read_fb2(data, name):
@@ -127,17 +150,19 @@ def read_fb2(data, name):
     title, author, cover = name, "", None
     if info is not None:
         title = info.findtext("{*}book-title") or name
-        author = ", ".join(" ".join(t.strip() for t in e.itertext() if t.strip())
-                           for e in info.findall("{*}author"))
+        author = ", ".join(
+            " ".join(t.strip() for t in e.itertext() if t.strip())
+            for e in info.findall("{*}author")
+        )
         image = info.find(".//{*}coverpage/{*}image")
         if image is not None:
-            href = next((v for k,v in image.attrib.items() if k.endswith("href")), "")
+            href = next((v for k, v in image.attrib.items() if k.endswith("href")), "")
             for binary in root.findall("{*}binary"):
-                if href == "#" + binary.get("id",""):
+                if href == "#" + binary.get("id", ""):
                     cover = base64.b64decode(binary.text or "")
     chapters = []
     for body in root.findall("{*}body"):
-        if body.get("name") in {"notes","comments"}:
+        if body.get("name") in {"notes", "comments"}:
             continue
         paragraphs = []
         for e in body.iter():
@@ -145,7 +170,7 @@ def read_fb2(data, name):
             if tag == "section" and paragraphs:
                 chapters.append("\n\n".join(paragraphs))
                 paragraphs = []
-            if tag in {"p","v"}:
+            if tag in {"p", "v"}:
                 paragraphs.append("".join(e.itertext()))
         if paragraphs:
             chapters.append("\n\n".join(paragraphs))
@@ -163,17 +188,31 @@ def read_pdf(data, name):
     text = "\n\n".join(pages)
     chapters = split_text(text) if re.search(r"(?im)^\s*(chapter|глава)\s+", text) else []
     if len(chapters) < 2:
-        starts = sorted({reader.get_destination_page_number(e) for e in reader.outline
-                         if not isinstance(e, list)} - {-1, None})
+        starts = sorted(
+            {
+                reader.get_destination_page_number(e)
+                for e in reader.outline
+                if not isinstance(e, list)
+            }
+            - {-1, None}
+        )
         if len(starts) > 1:
-            chapters = ["\n\n".join(pages[start:end]) for start,end in zip(starts, starts[1:]+[len(pages)])]
+            chapters = [
+                "\n\n".join(pages[start:end])
+                for start, end in zip(starts, starts[1:] + [len(pages)])
+            ]
         else:
             chapters = pages
     cover = None
     if reader.pages and not pages[0].strip() and reader.pages[0].images:
         cover = reader.pages[0].images[0].data
-    return Book((meta.title if meta else None) or name, (meta.author if meta else None) or "",
-                chapters, "Page" if chapters is pages else "Chapter", cover)
+    return Book(
+        (meta.title if meta else None) or name,
+        (meta.author if meta else None) or "",
+        chapters,
+        "Page" if chapters is pages else "Chapter",
+        cover,
+    )
 
 
 def thumbnail(blob):
@@ -189,7 +228,9 @@ def thumbnail(blob):
 
 def parse(data, filename):
     path = Path(filename)
-    parser = {".txt":read_txt, ".epub":read_epub, ".fb2":read_fb2, ".pdf":read_pdf}.get(path.suffix.lower())
+    parser = {".txt": read_txt, ".epub": read_epub, ".fb2": read_fb2, ".pdf": read_pdf}.get(
+        path.suffix.lower()
+    )
     if not parser:
         raise ValueError("Choose an EPUB, FB2, PDF or TXT file.")
     book = parser(data, path.stem)
@@ -206,15 +247,26 @@ def parse(data, filename):
 
 def passages(chapters):
     docs = []
-    for chapter,text in enumerate(chapters,1):
+    for chapter, text in enumerate(chapters, 1):
         words = list(WORD.finditer(text))
         for start in range(0, len(words), STRIDE):
-            span = words[start:start+WIDTH]
-            end = start+len(span)
-            original = text[span[0].start() if start else 0:
-                            words[end].start() if end < len(words) else len(text)].strip()
-            docs.append(dict(id=f"{chapter}:{start}", chapter=chapter, start=start, end=end,
-                             body=" ".join(m[0].lower() for m in span), original=original))
+            span = words[start : start + WIDTH]
+            end = start + len(span)
+            original = text[
+                span[0].start() if start else 0 : words[end].start()
+                if end < len(words)
+                else len(text)
+            ].strip()
+            docs.append(
+                {
+                    "id": f"{chapter}:{start}",
+                    "chapter": chapter,
+                    "start": start,
+                    "end": end,
+                    "body": " ".join(m[0].lower() for m in span),
+                    "original": original,
+                }
+            )
             if end == len(words):
                 break
     return docs

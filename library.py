@@ -1,10 +1,11 @@
 """Local shelf. A book and all its embeddings are committed together."""
-from array import array
-from contextlib import closing
+
 import json
 import os
-from pathlib import Path
 import sqlite3
+from array import array
+from contextlib import closing
+from pathlib import Path
 from time import perf_counter
 
 import pilot
@@ -43,8 +44,11 @@ def init():
 
 
 def lookup(db, book):
-    row = db.execute("""SELECT id,title,author,format,unit,total,progress,
-                      cover IS NOT NULL AS cover, sample FROM books WHERE id=?""", (book,)).fetchone()
+    row = db.execute(
+        """SELECT id,title,author,format,unit,total,progress,
+                      cover IS NOT NULL AS cover, sample FROM books WHERE id=?""",
+        (book,),
+    ).fetchone()
     if not row:
         raise LookupError("Book not found.")
     return dict(row)
@@ -54,44 +58,72 @@ def index(key, book, fmt, sample=None, progress=0):
     docs = passages(book.chapters)
     vectors = pilot.vectors([f"title: {book.title} | text: " + p["body"] for p in docs])
     with connect() as db, db:
-        db.execute("""INSERT INTO books(id,title,author,format,unit,total,progress,cover,sample)
+        db.execute(
+            """INSERT INTO books(id,title,author,format,unit,total,progress,cover,sample)
                       VALUES(?,?,?,?,?,?,?,?,?)""",
-                   (key,book.title,book.author,fmt,book.unit,len(book.chapters),progress,book.cover,sample))
-        db.executemany("INSERT INTO chunks VALUES(?,?,?,?,?,?)",
-                       [(key,p["id"],p["chapter"],p["body"],p["original"],array("d",v).tobytes())
-                        for p,v in zip(docs,vectors,strict=True)])
+            (
+                key,
+                book.title,
+                book.author,
+                fmt,
+                book.unit,
+                len(book.chapters),
+                progress,
+                book.cover,
+                sample,
+            ),
+        )
+        db.executemany(
+            "INSERT INTO chunks VALUES(?,?,?,?,?,?)",
+            [
+                (key, p["id"], p["chapter"], p["body"], p["original"], array("d", v).tobytes())
+                for p, v in zip(docs, vectors, strict=True)
+            ],
+        )
         return lookup(db, key)
 
 
 def rank(question, docs, vectors, qv, limit, method="hybrid"):
-    eligible = [i for i,p in enumerate(docs) if method in {"whole","post"} or p["chapter"] <= limit]
+    eligible = [
+        i for i, p in enumerate(docs) if method in {"whole", "post"} or p["chapter"] <= limit
+    ]
     if not eligible:
         return []
+
     def cosine(i):
-        return sum(x*y for x,y in zip(qv,vectors[i],strict=True))
-    dense = sorted(eligible,key=cosine,reverse=True)
+        return sum(x * y for x, y in zip(qv, vectors[i], strict=True))
+
+    dense = sorted(eligible, key=cosine, reverse=True)
     if method == "hybrid":
         return pilot.hybrid(question, docs, eligible, dense)
-    return [docs[i] for i in dense[:pilot.K] if method != "post" or docs[i]["chapter"] <= limit]
+    return [docs[i] for i in dense[: pilot.K] if method != "post" or docs[i]["chapter"] <= limit]
 
 
 def retrieve(key, progress, question):
     start = perf_counter()
     with connect() as db:
-        rows = db.execute("""SELECT id,chapter,body,original,vector FROM chunks
-                           WHERE book=? AND chapter<=? ORDER BY rowid""", (key,progress))
+        rows = db.execute(
+            """SELECT id,chapter,body,original,vector FROM chunks
+                           WHERE book=? AND chapter<=? ORDER BY rowid""",
+            (key, progress),
+        )
         docs, vectors = [], []
         for row in rows:
             doc = dict(row)
-            vectors.append(array("d",doc.pop("vector")))
+            vectors.append(array("d", doc.pop("vector")))
             docs.append(doc)
     if not docs:
         return [], 0
     [qv] = pilot.vectors(["task: search result | query: " + question])
-    return rank(question,docs,vectors,qv,progress), round((perf_counter()-start)*1000)
+    return rank(question, docs, vectors, qv, progress), round((perf_counter() - start) * 1000)
 
 
 def history(db, key, progress):
-    rows = db.execute("""SELECT question,answer,progress FROM exchanges
-                       WHERE book=? AND progress<=? ORDER BY rowid""", (key,progress))
-    return [dict(question=r["question"],through=r["progress"],**json.loads(r["answer"])) for r in rows]
+    rows = db.execute(
+        """SELECT question,answer,progress FROM exchanges
+                       WHERE book=? AND progress<=? ORDER BY rowid""",
+        (key, progress),
+    )
+    return [
+        dict(question=r["question"], through=r["progress"], **json.loads(r["answer"])) for r in rows
+    ]

@@ -1,66 +1,86 @@
-# Marginalia · A reading companion that respects your bookmark
+# Marginalia
 
-**Module 4 · Research pilot · 14 December 2026**
+**Spoiler-Free AI Reading Companion** · EPAM Tech Orda · Module 4 Advanced RAG
 
-A reader returning to a novel needs a reminder about what they have already read. A relevant passage can sit alongside material that gives away the ending. This experiment asks whether a reader can find an earlier scene while keeping all five recommendations within their current reading progress.
+Return to a book after a break. Set the last chapter you finished and ask what you missed. Marginalia searches the part you have read, quotes the original passage and lets you open the evidence. The reader runs on your Windows computer.
 
-[Results for both books](SUMMARY.md) · [Alice, 36 queries](RESULTS.md) · [Oz, 24 queries](OZ.md)
+[Watch the English demo](https://github.com/nashio0jj62/Marginalia/releases/tag/v1.0.0) · [Research report](REPORT.md) · [Architecture](ARCHITECTURE.md) · [Video script](VIDEO.md) · [Initial study](PILOT.md)
 
-## Research design
+![Local library showing three public sample editions](docs/library.jpg)
 
-A bookmark marks the last completed chapter. Each query is about a detail the reader has just encountered. The original system performs cosine search over an entire book. For each of the same questions, the improved system restricts the eligible chapters before ranking. An additional experiment combines exact terms with semantic matches.
+## Run on Windows
 
-The primary outcome is **safe hit@5**. A query passes if at least one returned passage contains the annotated evidence and every returned passage falls at or before the bookmark. Returning nothing fails. The secondary outcome is **hit@5**, which ignores the bookmark and measures whether the reader could find the annotated passage at all. Relative gain is the change divided by the original score. The study targets a relative gain of at least 30% in a meaningful metric. The count of results containing later chapters helps explain the primary score.
-
-Each question has one manually selected text span defined by chapter and word offsets. Overlapping chunks containing the full span count equally. The search receives the question and the user's reading boundary. It never sees the annotated offsets. Three questions per chapter were prepared for Alice. The same search settings were then applied to one new question per chapter of Oz, by a different author. The two sets are in [queries.json](queries.json) and [oz-queries.json](oz-queries.json).
-
-### Four comparisons
-
-1. **Whole book.** Rank every passage by cosine similarity and return the top five.
-2. **Filter afterwards.** Drop passages beyond the bookmark from those five. This can leave fewer than five visible results.
-3. **Filter first.** Rank only passages within the bookmark, then take five. For efficiency the benchmark reuses dense scores for all three comparisons. The interactive demo embeds only the allowed prefix.
-4. **Hybrid.** On that same prefix, combine dense search with BM25. Names, concrete objects and unusual words can help locate an exact scene. Rank fusion takes the top 20 of each list and sums 1 / (20 + rank) per passage. Return five. BM25 uses k1 = 1.2 and b = 0.75.
-
-All methods use the same 180-word chunks, a 130-word stride and no cross-chapter chunks. Normalization extracts lowercase ASCII letter and number sequences. Titles and chapter headings are excluded from the passage body. The embedding prompt includes the book title. EmbeddingGemma 300M runs locally with 768 dimensions. Full rankings of the returned passages, model identifiers and input hashes are in [the first dense run](pilot-results.json), [Alice comparison](comparison.json) and [Oz comparison](oz-results.json).
-
-## What the runs show
-
-The whole-book method returned the required evidence without later material in 15 of 60 cases. Filtering after selection raised this to 41. Filtering first recovered five more successes. Hybrid retrieval reached 50. The largest improvement came from respecting reading progress. Against the stronger post-filtered control, the hybrid gain was 9/41 or 22.0% relative. Against unfiltered search the relative gain was 233.3% on the primary measure. Ordinary hit@5 rose from 41 to 50, a 22.0% relative increase overall.
-
-**A useful demonstration.** In A04 a reader has finished chapter II and asks what the frightened Rabbit left behind. All five whole-book results came from chapters IV and VIII. Removing future results left no answer. Both methods that filtered first put the annotated passage at chapter II, word offset 390, in first place. A live local Qwen run with that bookmark identified the gloves and fan and cited the verified text at 2:390.
-
-**A regression.** A05 asks what made Alice shrink. The filtered dense ranking included 2:1040 in fifth place. Hybrid fusion pushed it out. Across Oz, hybrid search gained three cases and lost three compared with filtered dense search. For these two books the evidence for filtering is much stronger than the evidence for consistently preferring keyword fusion. A next experiment should examine such failures on development data and use fresh questions for confirmation.
-
-## Reproduce
-
-The ZIP contains the code, labels, raw results and reports. Get the two original English UTF-8 files separately from Project Gutenberg. Keep the supplied filenames.
-
-- Lewis Carroll, [Alice’s Adventures in Wonderland, no. 11](https://www.gutenberg.org/ebooks/11) · [pg11.txt](https://www.gutenberg.org/cache/epub/11/pg11.txt)
-- L. Frank Baum, [The Wonderful Wizard of Oz, no. 55](https://www.gutenberg.org/ebooks/55) · [pg55.txt](https://www.gutenberg.org/cache/epub/55/pg55.txt)
-
-Run from the directory containing the Python scripts. Python 3.12 with its standard library is sufficient to verify saved results. Keep Python assertions enabled.
-
-```powershell
-python report.py
-```
-
-For a fresh run, start a local Ollama server and make the models available. The default address is http://127.0.0.1:11434. The environment variable DETECTIVE_OLLAMA_URL can point to another local port. The first two commands download the models only if needed.
+Install Python 3.12 with the Python launcher, Node.js 22.12+ with npm, and Ollama. Make the two models available in your local Ollama instance before importing a book.
 
 ```powershell
 ollama pull embeddinggemma:300m
 ollama pull qwen3:4b-instruct-2507-q4_K_M
-python pilot.py pg11.txt
-python pilot.py pg55.txt --oz
-python report.py
-python ask.py pg11.txt --through 2 --question "What did the frightened Rabbit leave behind as he ran away?"
+git clone https://github.com/nashio0jj62/Marginalia.git
+cd Marginalia
+.\START.cmd --samples
 ```
 
-The historical first run stays in pilot-results.json. The comparison scripts refresh the other JSON files. The report checks that the edition and model still agree with the reference run. Passage IDs use a one-based chapter and zero-based word offset. If a Gutenberg edition changes, verify the text and update the labels before using new scores.
+The first launch prepares a project-local virtual environment, installs the pinned Python requirements and builds the Vite client using the npm lockfile. The optional `--samples` switch downloads three English editions and covers from Project Gutenberg, checks their normalized text hashes and indexes them. Skip the switch for an empty library. After setup, double-click **START.cmd** to reopen the app at [localhost:8765](http://127.0.0.1:8765). Stop the server with Ctrl+C. There are no cloud inference calls or API keys. Only model, dependency and optional sample downloads need network access.
 
-## Limits and next checks
+The default Ollama endpoint is **127.0.0.1:11434**. Set `$env:DETECTIVE_OLLAMA_URL` for a different loopback port. This workstation's launcher detects a private copy of the model cache under `.data/models` and uses port 11564. If present, it reuses an adjacent Module 3 Ollama executable. A normal checkout uses the system Ollama installation and has no dependency on another project. When running experiment commands directly against this workstation's cache, set the URL to `http://127.0.0.1:11564` in that shell and keep the launcher running.
 
-This pilot uses two English TXT editions. The command-line reader expects their chapter structure. EPUB, PDF and arbitrary editions are outside this pilot. The results measure retrieval on 60 answerable questions, with one live answer demonstration. The labels were prepared for this experiment and have not been independently reviewed. Alternative answers elsewhere in a book can be missed by exact span scoring.
+## Use the reader
 
-A later passage is counted as a reading-boundary violation even when it would be harmless to read. Keeping later passages out of context cannot prevent a language model from recalling a plot detail. The demo verifies that the cited excerpt appears in an allowed passage. It does not verify every assertion in a generated sentence. Before presenting a general spoiler-prevention claim, test questions about future events, reader bookmarks far beyond the relevant passage, and unsupported answers. Record failures.
+1. **My Library** accepts EPUB, FB2, text-layer PDF and TXT up to 32 MB. Use Add book or drop a file. SQLite stores extracted text, vectors, thumbnails and progress locally. Removing a book deletes its local index and conversation.
+2. **Reading Assistant** opens with no progress for a new import. Select your last completed unit. Numbering follows the imported edition. Check the chapter count before trusting a bookmark. If chapters cannot be detected, use the PDF page boundary or finish an unsegmented book first.
+3. Ask in English or Russian. For the Alice sample, try “What did the frightened Rabbit leave behind as he ran away?” at chapter two. Open the highlighted passage. Try a question about a later event to check the refusal. Answers are extractive and keep the source language. Each question is independent. Reducing progress hides later chat turns.
+4. **Evaluation** displays recorded rankings, successes, failures and leakage for each method. Filter by run, title, ID or outcome. Open A04 and A05 to compare a recovery with a regression. Passage links need the sample books. The research screens contain whole-book examples and can reveal plot details.
+5. **Research Report** renders the Markdown report and offers a local download. The report and saved scores work even without Ollama.
 
-Related research includes [MeReader](https://arxiv.org/abs/2611.18513) on progress-aware reading and [NovelQA](https://novelqa.github.io/) on questions grounded in novels. The question sets and reported measurements here were produced for this pilot.
+![Reader displaying a verified chapter citation](docs/assistant.jpg)
+
+## What improved
+
+The original two-book study includes 60 questions and 516 passages. A hit requires a complete labeled evidence span in the top five. A safe hit also requires every returned passage to be at or before the bookmark.
+
+| Method | Hit@5 | Safe Hit@5 | Questions with later text |
+| --- | ---: | ---: | ---: |
+| Baseline | 68.3% | 25.0% | 41 |
+| Post-filter | 68.3% | 68.3% | 0 |
+| Pre-filter | 76.7% | 76.7% | 0 |
+| Pre-filter + BM25 and dense fusion | 83.3% | 83.3% | 0 |
+
+**Safe Hit@5 rose from 15/60 to 50/60** (+58.3 percentage points, +233.3% relative). The paired 95% interval for the difference was +45.0 to +71.7 points. Ordinary Hit@5 improved 22.0% relative. The stronger post-filtered comparison also improved 22.0%. Most of the gain came from the bookmark. On Oz, lexical fusion gained three and lost three cases against pre-filtering.
+
+A fresh pilot replay preserved the two endpoint scores. Pre-filter changed to 47/60 and baseline leakage to 42/60. The application benchmark and its repeat agreed on all 72 questions across three books. On the extra 12 Treasure Island prompts, the hybrid achieved 8 safe hits against zero for the baseline. Generation was evaluated separately. The final reader passed seven of eight positive checks and refused all seven future questions and one unsupported question. These small development probes do not guarantee universal spoiler safety.
+
+![Evaluation comparing original retrieval results](docs/evaluation.jpg)
+
+## Reproduce and inspect
+
+Use the environment created by START.cmd. Run commands from the repository root. The first three checks do not need Ollama.
+
+```powershell
+.\.venv\Scripts\python.exe report.py
+.\.venv\Scripts\python.exe verify.py
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+For full re-embedding and generation, start Ollama, check the endpoint above, then run the following. New files go under the ignored .data directory.
+
+```powershell
+.\.venv\Scripts\python.exe samples.py
+.\.venv\Scripts\python.exe pilot.py .data/pg11.txt --out .data/alice.json
+.\.venv\Scripts\python.exe pilot.py .data/pg55.txt --oz --out .data/oz.json
+.\.venv\Scripts\python.exe study.py
+.\.venv\Scripts\python.exe study.py --generation
+.\.venv\Scripts\python.exe verify.py --live
+```
+
+- [Summary](SUMMARY.md), [Alice cases](RESULTS.md), [Oz cases](OZ.md) and [machine-readable experiments](experiments/) include intermediate results. The initial [pilot archive](PILOT.md) records the original workflow. Prefer the commands above to avoid overwriting historical runs.
+- The standalone CLI also works with a local book. Run `python ask.py .data/pg11.txt --through 2 --question "What did the frightened Rabbit leave behind as he ran away?"` with the project environment active.
+- The optional end-to-end recording test needs Google Chrome, all three samples, the built UI and Ollama. Install `playwright==1.66.0` with the project Python, run `python -m playwright install ffmpeg`, set `$env:MARGINALIA_DEMO='1'` and run `python -m pytest demo_test.py -s`. It records a separate test library under .data/recording. The published MP4 adds synthetic narration and optional English captions.
+- To develop the web UI, run `npm run dev` alongside the API. Use `npm run build` after changes. Reinstall with `npm ci` and `python -m pip install -r requirements.txt` after dependency updates.
+
+## Limits and troubleshooting
+
+A missing text layer requires OCR. Heading detection is heuristic, especially in editions with front matter, nested sections or inconsistent numbering. The app cannot guarantee that the printed and detected chapter numbers agree. The model can choose an irrelevant sentence or abstain despite useful evidence. Open the passage to verify the answer.
+
+If the model service is unavailable, run `ollama list` against the correct local store and check both tags. On small GPUs the first answer or a model swap can take several seconds. If a public edition changes, the sample installer stops on a hash mismatch. Check its chapter boundaries and labels before scoring a replacement. Keep the server on loopback. Local storage is unencrypted.
+
+The three optional sample editions and covers come from Project Gutenberg, [Alice](https://www.gutenberg.org/ebooks/11), [Oz](https://www.gutenberg.org/ebooks/55) and [Treasure Island](https://www.gutenberg.org/ebooks/120). Repository screenshots show only these public examples. User books, database files, private submission details, models and virtual environments stay outside Git.
