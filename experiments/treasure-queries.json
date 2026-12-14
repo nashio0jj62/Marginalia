@@ -1,0 +1,122 @@
+[
+  {
+    "id": "T01",
+    "question": "What reward did the lodger offer Jim for keeping watch each month?",
+    "read_through": 4,
+    "evidence": {
+      "chapter": 1,
+      "word_start": 741,
+      "word_end": 774
+    }
+  },
+  {
+    "id": "T02",
+    "question": "What was missing from the pale visitor's left hand?",
+    "read_through": 2,
+    "evidence": {
+      "chapter": 2,
+      "word_start": 248,
+      "word_end": 264
+    }
+  },
+  {
+    "id": "T03",
+    "question": "What did Jim take from the chest to settle the debt?",
+    "read_through": 8,
+    "evidence": {
+      "chapter": 4,
+      "word_start": 1849,
+      "word_end": 1862
+    }
+  },
+  {
+    "id": "T04",
+    "question": "What symbols appeared in the account book instead of descriptions?",
+    "read_through": 6,
+    "evidence": {
+      "chapter": 6,
+      "word_start": 1155,
+      "word_end": 1171
+    }
+  },
+  {
+    "id": "T05",
+    "question": "Where was Jim meant to deliver the note addressed to Silver?",
+    "read_through": 12,
+    "evidence": {
+      "chapter": 8,
+      "word_start": 7,
+      "word_end": 37
+    }
+  },
+  {
+    "id": "T06",
+    "question": "What did Silver request that frightened the boy in hiding?",
+    "read_through": 11,
+    "evidence": {
+      "chapter": 11,
+      "word_start": 1885,
+      "word_end": 1904
+    }
+  },
+  {
+    "id": "T07",
+    "question": "Which food did the castaway dream about, usually toasted?",
+    "read_through": 19,
+    "evidence": {
+      "chapter": 15,
+      "word_start": 685,
+      "word_end": 710
+    }
+  },
+  {
+    "id": "T08",
+    "question": "How was the little boat propelled?",
+    "read_through": 22,
+    "evidence": {
+      "chapter": 22,
+      "word_start": 1691,
+      "word_end": 1700
+    }
+  },
+  {
+    "id": "T09",
+    "question": "What words kept ringing out from the darkness as Jim returned?",
+    "read_through": 30,
+    "evidence": {
+      "chapter": 27,
+      "word_start": 2016,
+      "word_end": 2035
+    }
+  },
+  {
+    "id": "T10",
+    "question": "What book had the men damaged to make their token?",
+    "read_through": 29,
+    "evidence": {
+      "chapter": 29,
+      "word_start": 405,
+      "word_end": 424
+    }
+  },
+  {
+    "id": "T11",
+    "question": "Which song did the mysterious voice in the trees begin singing?",
+    "read_through": 34,
+    "evidence": {
+      "chapter": 32,
+      "word_start": 342,
+      "word_end": 368
+    }
+  },
+  {
+    "id": "T12",
+    "question": "Where on the island had the treasure been moved for safekeeping?",
+    "read_through": 33,
+    "evidence": {
+      "chapter": 33,
+      "word_start": 1006,
+      "word_end": 1027
+    }
+  }
+]

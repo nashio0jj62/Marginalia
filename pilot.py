@@ -81,7 +81,7 @@ def evaluate(ranked, acceptable, through):
 
 def hybrid(question, docs, allowed, dense_order):
     """Fuse two top-20 lists on the allowed prefix. No question IDs or labels."""
-    terms = Counter(t for t in re.findall(r"[a-z0-9]+",question.lower()) if len(t)>1)
+    terms = Counter(t for t in re.findall(r"[^\W_]+",question.lower()) if len(t)>1)
     bags = {i:Counter(docs[i]["body"].split()) for i in allowed}
     n = len(bags)
     length = {i:sum(b.values()) for i,b in bags.items()}
