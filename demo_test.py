@@ -171,6 +171,10 @@ def test_reading_session(tmp_path):
             context.close()
             video = page.video.path()
             (output / "video.json").write_text(json.dumps(video.name))
+            mobile = browser.new_page(viewport={"width": 375, "height": 812})
+            mobile.goto(address + "/#report", wait_until="networkidle")
+            expect(mobile.locator(".report article h2")).to_have_count(14)
+            assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
             browser.close()
     finally:
         server.terminate()
