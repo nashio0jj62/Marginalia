@@ -83,7 +83,7 @@ def index(key, book, fmt, sample=None, progress=0):
         return lookup(db, key)
 
 
-def rank(question, docs, vectors, qv, limit, method="hybrid"):
+def rank(question, docs, vectors, qv, limit, method="hybrid", k=pilot.K):
     eligible = [
         i for i, p in enumerate(docs) if method in {"whole", "post"} or p["chapter"] <= limit
     ]
@@ -95,8 +95,8 @@ def rank(question, docs, vectors, qv, limit, method="hybrid"):
 
     dense = sorted(eligible, key=cosine, reverse=True)
     if method == "hybrid":
-        return pilot.hybrid(question, docs, eligible, dense)
-    return [docs[i] for i in dense[: pilot.K] if method != "post" or docs[i]["chapter"] <= limit]
+        return pilot.hybrid(question, docs, eligible, dense, k)
+    return [docs[i] for i in dense[:k] if method != "post" or docs[i]["chapter"] <= limit]
 
 
 def retrieve(key, progress, question):

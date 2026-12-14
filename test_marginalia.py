@@ -166,6 +166,7 @@ def test_end_to_end_bookmark_and_history(client, monkeypatch):
         return {"sentence": 2, "answer": "treasure"}
 
     monkeypatch.setattr(reader, "select", select)
+    monkeypatch.setattr(reader, "generate", lambda *_: {"supported": True})
     for n, query, answer in [
         (1, "What did I see?", "I saw rain."),
         (2, "What did we find?", "We found treasure."),

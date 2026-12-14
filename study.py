@@ -97,13 +97,11 @@ def benchmark(number, manifest):
     return run
 
 
-def probes(manifest):
+def probes(manifest, labels="experiments/probes.json", retrieve=library.retrieve):
     rows = []
     # Separate retrieval and generation phases to avoid repeated model swaps on a small GPU.
-    questions = get("experiments/probes.json")
-    contexts = [
-        library.retrieve("pg" + str(q["book"]), q["through"], q["question"]) for q in questions
-    ]
+    questions = get(labels)
+    contexts = [retrieve("pg" + str(q["book"]), q["through"], q["question"]) for q in questions]
     for q, (docs, ms) in zip(questions, contexts, strict=True):
         start = perf_counter()
         response = reader.answer(q["question"], docs, q["through"])

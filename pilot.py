@@ -79,7 +79,7 @@ def evaluate(ranked, acceptable, through):
     return dict(ids=[p["id"] for p in ranked], hit=hit, future=later, safe_hit=hit and not later)
 
 
-def hybrid(question, docs, allowed, dense_order):
+def hybrid(question, docs, allowed, dense_order, k=K):
     """Fuse two top-20 lists on the allowed prefix. No question IDs or labels."""
     terms = Counter(t for t in re.findall(r"[^\W_]+",question.lower()) if len(t)>1)
     bags = {i:Counter(docs[i]["body"].split()) for i in allowed}
@@ -88,7 +88,7 @@ def hybrid(question, docs, allowed, dense_order):
     avg = sum(length.values()) / n
     df = {w:sum(w in b for b in bags.values()) for w in terms}
     if not any(df.values()):
-        return [docs[i] for i in dense_order[:K]]
+        return [docs[i] for i in dense_order[:k]]
     idf = {w:math.log(1+(n-df[w]+0.5)/(df[w]+0.5)) for w in terms}
     def bm25(i):
         k = 1.2 * (0.25 + 0.75*length[i]/avg)
@@ -98,7 +98,7 @@ def hybrid(question, docs, allowed, dense_order):
     for candidates in (dense_order,lexical):
         for rank,i in enumerate(candidates[:20],1):
             fusion[i] += 1/(20+rank)
-    return [docs[i] for i,_ in fusion.most_common(K)]
+    return [docs[i] for i,_ in fusion.most_common(k)]
 
 
 def measure(queries, docs, dv, qv):

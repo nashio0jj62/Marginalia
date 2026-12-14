@@ -17,13 +17,40 @@ from pypdf import PdfReader
 from pilot import STRIDE, WIDTH
 
 WORD = re.compile(r"[^\W_]+")
-NUMBER = (
-    r"(?:\d+|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[а-яё]+)"
-)
+# Explicit heading labels can contain compound numbers or words in either language.
 HEADING = re.compile(
-    rf"(?im)^[ \t]*(?:(?:chapter|глава|часть|part|book|книга)[ \t]+{NUMBER}\b[^\n]{{0,100}}"
-    r"|(?:prologue|epilogue|пролог|эпилог)\b.{0,60}|(?:[IVXLCDM]+|\d+)[.)]?)[ \t]*$"
+    r"(?im)^[ \t]*(?:(?:chapter|глава)[ \t]+[^\n]{1,120}"
+    r"|(?:часть|part|book|книга)[ \t]+(?:\d+|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten|[а-яё]+)\b[^\n]{0,100}"
+    r"|(?:prologue|epilogue|пролог|эпилог)\b.{0,60}"
+    r"|(?:[IVXLCDM]+|\d+)(?:[.)](?:[ \t]+[^\n]{1,100})?)?)[ \t]*$"
 )
+CARDINALS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+ORDINALS = "нулевая первая вторая третья четвертая пятая шестая седьмая восьмая девятая десятая одиннадцатая двенадцатая тринадцатая четырнадцатая пятнадцатая шестнадцатая семнадцатая восемнадцатая девятнадцатая двадцатая".split()
+
+
+def chapter_number(line):
+    label = re.sub(r"^(chapter|глава)\s+", "", line.strip().lower()).replace("ё", "е")
+    tokens = WORD.findall(label)
+    if not tokens:
+        return None
+    first = tokens[0]
+    if first.isdecimal():
+        return int(first)
+    for names in (CARDINALS, ORDINALS):
+        if first in names:
+            return names.index(first)
+    if first in TENS:
+        units = (
+            CARDINALS.index(tokens[1]) if len(tokens) > 1 and tokens[1] in CARDINALS[1:10] else 0
+        )
+        return 10 * (2 + TENS.index(first)) + units
+    if re.fullmatch("[ivxlcdm]+", first):
+        values = [dict(i=1, v=5, x=10, l=50, c=100, d=500, m=1000)[ch] for ch in first]
+        return sum(-a if a < b else a for a, b in zip(values, values[1:] + [0]))
+    return None
+
+
 META = re.compile(r"(?im)^[ \t]*(title|author|название|автор)[ \t]*:[ \t]*(.+)$")
 
 
@@ -43,8 +70,6 @@ def split_text(text):
     # Part dividers and their titles belong to the next section, never the previous one.
     text = re.sub(r"(?m)^PART [A-Z]+--.*$", "", text)
     matches = list(HEADING.finditer(text))
-    if any(re.match(r"(?i)(chapter|глава)\s+", m[0].strip()) for m in matches):
-        matches = [m for m in matches if not re.fullmatch(r"[\dIVXLCDM]+[.)]?", m[0].strip())]
     # Some editions repeat a compact contents list before the full headings.
     if re.search(r"(?im)^\s*(contents|оглавление|содержание)\s*$", text):
         first = [
@@ -58,12 +83,28 @@ def split_text(text):
             matches = matches[next(i for i, m in enumerate(matches) if m[0] == "I") :]
     if not matches:
         return [text.strip()] if text.strip() else []
+    # A gap can hide an unrecognized heading in the preceding chapter. In that
+    # case only offer the entire book, or let PDF page/outline fallback take over.
+    explicit = any(re.match(r"(?i)(chapter|глава)\s+", m[0].strip()) for m in matches)
+    if explicit or all(m[0].strip()[0].isdecimal() for m in matches):
+        previous = None
+        for match in matches:
+            label = match[0].strip()
+            if re.match(r"(?i)(part|часть|book|книга|prologue|epilogue|пролог|эпилог)\b", label):
+                previous = None
+                continue
+            number = chapter_number(label)
+            if number is None or (previous is not None and number != previous + 1):
+                return [text.strip()]
+            previous = number
     chapters = []
     for i, m in enumerate(matches):
         part = text[m.end() : matches[i + 1].start() if i + 1 < len(matches) else len(text)]
         # Remove a standalone heading subtitle, as in the research editions.
         if re.fullmatch(r"(?i)(?:chapter\s+)?[IVXLCDM]+\.?", m[0].strip()):
             part = re.sub(r"^\n[^\n.!]{1,95}\n[ \t]*\n", "\n", part)
+        if explicit and not WORD.search(part) and re.match(r"(?i)(chapter|глава)\s+", m[0].strip()):
+            return [text.strip()]
         if WORD.search(part):
             chapters.append(part.strip())
     return chapters
