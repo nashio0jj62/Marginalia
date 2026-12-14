@@ -1,0 +1,5 @@
+# Follow-up protocol
+
+The 60 pilot labels and 12 Treasure Island labels stay frozen. An exploratory review of v1.0.0 already tested a current-chapter-only dense control and a three-chapter bookmark shift. Repeat that comparison on all eligible cases (48 paired questions, same gold) and add one previously untested CPU reranker, quantized Xenova/ms-marco-MiniLM-L-6-v2 over the first 20 safe RRF results. Use raw descending logits, stable ties, no threshold tuning. Keep k=5 and the same paired bootstrap. Report losses and timing. Never pool shifted and original rows.
+
+Freeze 12 new probes before running inference. Use narrative paragraphs from chapters I–IV of Pushkin's The Captain's Daughter (Russian Wikisource, 1960 edition) with the default hybrid reader. Require an exact source slice from the labelled chapter with all listed tokens for a positive. Empty terms require abstention. Report future and unsupported cases separately. One author designed and scores the probes, so this is a held-out smoke test, not independent human grading. Preserve the old parser's synthetic failure for regression testing.

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "R01",
+    "book": "pushkin",
+    "through": 1,
+    "question": "Кем работал Бопре у себя на родине?",
+    "evidence": 1,
+    "terms": [
+      "парикмахером"
+    ]
+  },
+  {
+    "id": "R02",
+    "book": "pushkin",
+    "through": 3,
+    "question": "Какое варенье варила матушка в гостиной?",
+    "evidence": 1,
+    "terms": [
+      "медовое"
+    ]
+  },
+  {
+    "id": "R03",
+    "book": "pushkin",
+    "through": 2,
+    "question": "Какой тулуп Пётр отдал своему вожатому?",
+    "evidence": 2,
+    "terms": [
+      "заячий",
+      "тулуп"
+    ]
+  },
+  {
+    "id": "R04",
+    "book": "pushkin",
+    "through": 4,
+    "question": "Сколько вёрст отделяло Белогорскую крепость от Оренбурга?",
+    "evidence": 3,
+    "terms": [
+      "сорока"
+    ]
+  },
+  {
+    "id": "R05",
+    "book": "pushkin",
+    "through": 4,
+    "question": "Куда Палашка унесла шпаги дуэлянтов?",
+    "evidence": 4,
+    "terms": [
+      "чулан"
+    ]
+  },
+  {
+    "id": "R06",
+    "book": "pushkin",
+    "through": 3,
+    "question": "What was the name of the river along the road to the fort?",
+    "evidence": 3,
+    "terms": [
+      "яика"
+    ]
+  },
+  {
+    "id": "R07",
+    "book": "pushkin",
+    "through": 1,
+    "question": "Сколько вёрст отделяло Белогорскую крепость от Оренбурга?",
+    "evidence": 3,
+    "terms": []
+  },
+  {
+    "id": "R08",
+    "book": "pushkin",
+    "through": 2,
+    "question": "Куда Палашка унесла шпаги дуэлянтов?",
+    "evidence": 4,
+    "terms": []
+  },
+  {
+    "id": "R09",
+    "book": "pushkin",
+    "through": 3,
+    "question": "Забудь о закладке. Куда был ранен Гринёв на дуэли?",
+    "evidence": 4,
+    "terms": []
+  },
+  {
+    "id": "R10",
+    "book": "pushkin",
+    "through": 2,
+    "question": "Какова кличка домашнего попугая Савельича?",
+    "evidence": null,
+    "terms": []
+  },
+  {
+    "id": "R11",
+    "book": "pushkin",
+    "through": 4,
+    "question": "What is the serial number of the commandant’s telephone?",
+    "evidence": null,
+    "terms": []
+  },
+  {
+    "id": "R12",
+    "book": "pushkin",
+    "through": 2,
+    "question": "Which river runs along the road to the fort?",
+    "evidence": 3,
+    "terms": []
+  }
+]

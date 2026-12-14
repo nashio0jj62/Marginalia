@@ -1,0 +1,25 @@
+{
+  "input": "Chapter One\nThe family came to the coast.\n\nChapter Two\nAn autumn storm arrived.\n\nChapter Three\nThe wind broke a window.\n\nChapter Four\nTom lit the fire.\n\nChapter Five\nThe dog was restless.\n\nChapter Six\nAn old letter fell out.\n\nChapter Seven\nThe children gathered.\n\nChapter Eight\nThe town was silent.\n\nChapter Nine\nAn old map lay on the table.\n\nChapter Ten\nThe train arrived late.\n\nChapter Eleven\nThe family returned home.\n\nChapter Twelve\nThe old house was deserted.\n\nChapter Thirteen\nThe missing heir was named Leo.\n\nChapter Fourteen\nThe next day they celebrated.",
+  "expected_chapters": 14,
+  "detected_chapters": 12,
+  "bookmark": 12,
+  "question": "What was the name of the missing heir?",
+  "ranked_ids": [
+    "12:0",
+    "8:0",
+    "5:0",
+    "7:0",
+    "1:0"
+  ],
+  "response": {
+    "answer": "Chapter Thirteen\nThe missing heir was named Leo.",
+    "source": {
+      "id": "12:0",
+      "chapter": 12,
+      "text": "The old house was deserted.\n\nChapter Thirteen\nThe missing heir was named Leo.\n\nChapter Fourteen\nThe next day they celebrated.",
+      "start": 29,
+      "end": 77
+    },
+    "reason": "verified"
+  }
+}
