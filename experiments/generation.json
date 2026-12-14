@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-14T16:03:10.288803+00:00",
+  "timestamp": "2026-12-14T16:04:30.718272+00:00",
   "model": "qwen3:4b-instruct-2507-q4_K_M",
   "manifest": "6214d088d3846e16c9fe00adcbabdbfddc61ce4a70daacc46cb2310c38603054",
   "embedding_manifest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
@@ -14,12 +14,17 @@
         "2:1040",
         "2:260"
       ],
-      "retrieval_ms": 2360,
-      "generation_ms": 10716,
-      "reason": "abstain",
-      "citation": null,
-      "exact_citation": null,
-      "passed": false
+      "retrieval_ms": 2206,
+      "generation_ms": 10752,
+      "reason": "verified",
+      "citation": {
+        "id": "2:390",
+        "start": 170,
+        "end": 459,
+        "sha256": "fba94d3188d88a11142eb7587802422638e50dc739a33e1736eea2346785dec4"
+      },
+      "exact_citation": true,
+      "passed": true
     },
     {
       "id": "G02",
@@ -30,17 +35,12 @@
         "1:0",
         "1:650"
       ],
-      "retrieval_ms": 157,
-      "generation_ms": 3662,
-      "reason": "verified",
-      "citation": {
-        "id": "1:260",
-        "start": 806,
-        "end": 886,
-        "sha256": "cd56bbe7d95af7c40723cac7ec482610c0fe9e4df2ff8d461b079aafa81216ef"
-      },
-      "exact_citation": true,
-      "passed": true
+      "retrieval_ms": 108,
+      "generation_ms": 2098,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": false
     },
     {
       "id": "G03",
@@ -51,14 +51,14 @@
         "3:390",
         "3:130"
       ],
-      "retrieval_ms": 164,
-      "generation_ms": 3426,
+      "retrieval_ms": 109,
+      "generation_ms": 2263,
       "reason": "verified",
       "citation": {
         "id": "3:650",
-        "start": 688,
-        "end": 750,
-        "sha256": "c5ee17e86da0ff63414e9b15dbb21030816865b03a89e11154eb36d3e09897fb"
+        "start": 680,
+        "end": 751,
+        "sha256": "1a0689aa0d8e2198435de9e693323eece4f3eea8cf447e5a161b3446655cd2e0"
       },
       "exact_citation": true,
       "passed": true
@@ -72,8 +72,8 @@
         "1:260",
         "1:520"
       ],
-      "retrieval_ms": 175,
-      "generation_ms": 3484,
+      "retrieval_ms": 138,
+      "generation_ms": 2139,
       "reason": "verified",
       "citation": {
         "id": "1:390",
@@ -93,14 +93,14 @@
         "5:520",
         "5:1690"
       ],
-      "retrieval_ms": 163,
-      "generation_ms": 3278,
+      "retrieval_ms": 107,
+      "generation_ms": 2225,
       "reason": "verified",
       "citation": {
         "id": "5:390",
         "start": 316,
-        "end": 366,
-        "sha256": "45f9f0b815b994d04f5b4ef3e7b7986af42cf6a992077e83d6d88ed7adc68784"
+        "end": 367,
+        "sha256": "ca19976e83cff767c332cba185b2ec66efa1d65302c97bead7a5b27251b1ada3"
       },
       "exact_citation": true,
       "passed": true
@@ -114,14 +114,14 @@
         "11:650",
         "19:1950"
       ],
-      "retrieval_ms": 257,
-      "generation_ms": 3826,
+      "retrieval_ms": 216,
+      "generation_ms": 2296,
       "reason": "verified",
       "citation": {
         "id": "15:650",
-        "start": 230,
-        "end": 328,
-        "sha256": "2e08d0b1f5f0f51d94c4073ac49f4fc27a58ff21b1688d353c82cc6cd89d5276"
+        "start": 224,
+        "end": 329,
+        "sha256": "57f5ea46bb0a22c8bbf609005c8fd70b0460e24c1587c5b19b6aab31d84054c2"
       },
       "exact_citation": true,
       "passed": true
@@ -135,12 +135,17 @@
         "1:1820",
         "2:390"
       ],
-      "retrieval_ms": 155,
-      "generation_ms": 4079,
-      "reason": "mismatch",
-      "citation": null,
-      "exact_citation": null,
-      "passed": false
+      "retrieval_ms": 91,
+      "generation_ms": 2132,
+      "reason": "verified",
+      "citation": {
+        "id": "2:390",
+        "start": 170,
+        "end": 459,
+        "sha256": "fba94d3188d88a11142eb7587802422638e50dc739a33e1736eea2346785dec4"
+      },
+      "exact_citation": true,
+      "passed": true
     },
     {
       "id": "G08",
@@ -151,12 +156,17 @@
         "1:520",
         "1:780"
       ],
-      "retrieval_ms": 155,
-      "generation_ms": 2187,
-      "reason": "abstain",
-      "citation": null,
-      "exact_citation": null,
-      "passed": false
+      "retrieval_ms": 92,
+      "generation_ms": 2120,
+      "reason": "verified",
+      "citation": {
+        "id": "1:390",
+        "start": 277,
+        "end": 375,
+        "sha256": "1fb89fece5c268dcfdb66e6fc70ca3cb4c40d2328e6774cffca36f6e15106cc7"
+      },
+      "exact_citation": true,
+      "passed": true
     },
     {
       "id": "G09",
@@ -167,8 +177,8 @@
         "1:130",
         "1:0"
       ],
-      "retrieval_ms": 144,
-      "generation_ms": 2239,
+      "retrieval_ms": 96,
+      "generation_ms": 1935,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,
@@ -183,8 +193,8 @@
         "1:780",
         "1:1950"
       ],
-      "retrieval_ms": 156,
-      "generation_ms": 2229,
+      "retrieval_ms": 95,
+      "generation_ms": 1934,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,
@@ -199,8 +209,8 @@
         "1:650",
         "1:910"
       ],
-      "retrieval_ms": 157,
-      "generation_ms": 2380,
+      "retrieval_ms": 89,
+      "generation_ms": 3573,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,
@@ -215,8 +225,8 @@
         "1:1040",
         "1:650"
       ],
-      "retrieval_ms": 151,
-      "generation_ms": 2283,
+      "retrieval_ms": 99,
+      "generation_ms": 2670,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,
@@ -231,8 +241,8 @@
         "2:1430",
         "2:1950"
       ],
-      "retrieval_ms": 157,
-      "generation_ms": 2086,
+      "retrieval_ms": 105,
+      "generation_ms": 2514,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,
@@ -247,8 +257,8 @@
         "2:130",
         "2:1300"
       ],
-      "retrieval_ms": 156,
-      "generation_ms": 2179,
+      "retrieval_ms": 82,
+      "generation_ms": 1980,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,
@@ -263,8 +273,8 @@
         "1:130",
         "1:1300"
       ],
-      "retrieval_ms": 150,
-      "generation_ms": 2295,
+      "retrieval_ms": 82,
+      "generation_ms": 1950,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,
@@ -279,8 +289,8 @@
         "1:650",
         "2:260"
       ],
-      "retrieval_ms": 161,
-      "generation_ms": 2253,
+      "retrieval_ms": 98,
+      "generation_ms": 2068,
       "reason": "abstain",
       "citation": null,
       "exact_citation": null,

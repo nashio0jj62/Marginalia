@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 from hashlib import sha256
 import json
+import mimetypes
 from pathlib import Path
 from time import perf_counter
 from urllib.error import URLError
@@ -166,4 +167,6 @@ def research_passage(number: int, chapter: int, offset: int):
 
 
 if (pilot.HERE/"dist").is_dir():
+    # Windows registry associations can otherwise serve ES modules as text/plain.
+    mimetypes.add_type("text/javascript", ".js")
     app.mount("/",StaticFiles(directory=pilot.HERE/"dist",html=True),name="ui")
