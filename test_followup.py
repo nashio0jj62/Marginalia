@@ -1,4 +1,5 @@
 import pytest
+
 import books
 import reader
 from report import get
@@ -53,7 +54,7 @@ def test_verification(monkeypatch, proposal, quote, judgment, expected):
     def judge(instruction, data, schema):
         assert data["quote"] == quote and "answer" not in data
         assert expected != "mismatch"
-        return {"supported": judgment}
+        return {"evidence": quote if judgment else ""}
 
     monkeypatch.setattr(reader, "generate", judge)
     result = reader.answer("Who?", books.passages([quote]), 1)

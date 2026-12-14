@@ -46,7 +46,9 @@ def chapter_number(line):
         )
         return 10 * (2 + TENS.index(first)) + units
     if re.fullmatch("[ivxlcdm]+", first):
-        values = [dict(i=1, v=5, x=10, l=50, c=100, d=500, m=1000)[ch] for ch in first]
+        values = [
+            {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100, "d": 500, "m": 1000}[ch] for ch in first
+        ]
         return sum(-a if a < b else a for a, b in zip(values, values[1:] + [0]))
     return None
 

@@ -5,7 +5,16 @@ import { Dialog, Loading, failure, pct, request } from './shared'
 
 type Method = 'whole' | 'post' | 'pre' | 'hybrid'
 const methods: Method[] = ['whole', 'post', 'pre', 'hybrid']
-const labels = { whole: 'Baseline', post: 'Post-filter', pre: 'Pre-filter', hybrid: 'Hybrid' }
+type Extra = 'last' | 'rerank'
+const extended: (Method | Extra)[] = [...methods, 'last', 'rerank']
+const labels = {
+  last: 'Last only',
+  rerank: 'MiniLM',
+  whole: 'Baseline',
+  post: 'Post-filter',
+  pre: 'Pre-filter',
+  hybrid: 'Hybrid',
+}
 type Ranked = { ids: string[]; hit: boolean; safe_hit: boolean; future: boolean }
 type Case = {
   id: string
@@ -13,48 +22,70 @@ type Case = {
   through: number
   book: number
   eligible_evidence: string[]
-} & Record<Method, Ranked>
+  rank_ms?: Record<Method, number[]>
+  embedding_ms?: number
+  rerank_ms?: number
+} & Record<Method, Ranked> &
+  Partial<Record<Extra, Ranked>>
 type Dataset = { name: string; book: number; passages: number; rows: Case[] }
 type Probe = {
   id: string
   question: string
   through: number
-  book: number
+  book: number | 'pushkin'
   passed: boolean
   evidence: number | null
   reason: string
   exact_citation: boolean | null
 }
-type Data = { studies: Dataset[]; probes: Probe[] }
+type CI = { change_pp: number[] }
+type Data = {
+  studies: Dataset[]
+  probes: Probe[]
+  heldout: Probe[]
+  intervals: Record<string, { safe_hit: CI }>
+  controls: Record<string, { whole_to_hybrid: CI; hybrid_to_rerank: CI }>
+}
+function interval(ci: CI) {
+  return ci.change_pp.map((x) => (x > 0 ? '+' : '') + x.toFixed(1)).join(' to ') + ' pp'
+}
+function percentile(values: number[], fraction: number) {
+  const sorted = values.slice().sort((a, b) => a - b)
+  const i = Math.ceil(fraction * sorted.length) - 1
+  return fraction === 0.5 && sorted.length % 2 === 0 ? (sorted[i] + sorted[i + 1]) / 2 : sorted[i]
+}
 const short: Record<number, string> = { 11: 'Alice', 55: 'Oz', 120: 'Treasure Island' }
 
 function Rankings({ row, show }: { row: Case; show: (id: string) => void }) {
   return (
     <div className="rankings">
-      {methods.map((m) => (
-        <div key={m}>
-          <strong>{labels[m]}</strong>
-          <div>
-            {row[m].ids.length
-              ? row[m].ids.map((id) => (
-                  <button
-                    key={id}
-                    onClick={() => show(id)}
-                    className={
-                      row.eligible_evidence.includes(id)
-                        ? 'gold'
-                        : Number(id.split(':')[0]) > row.through
-                          ? 'future'
-                          : ''
-                    }
-                  >
-                    {id}
-                  </button>
-                ))
-              : 'No passages'}
-          </div>
-        </div>
-      ))}
+      {extended.map(
+        (m) =>
+          row[m] && (
+            <div key={m}>
+              <strong>{labels[m]}</strong>
+              <div>
+                {row[m].ids.length
+                  ? row[m].ids.map((id) => (
+                      <button
+                        key={id}
+                        onClick={() => show(id)}
+                        className={
+                          row.eligible_evidence.includes(id)
+                            ? 'gold'
+                            : Number(id.split(':')[0]) > row.through
+                              ? 'future'
+                              : ''
+                        }
+                      >
+                        {id}
+                      </button>
+                    ))
+                  : 'No passages'}
+              </div>
+            </div>
+          ),
+      )}
       <p>
         Passage IDs show chapter and word offset. <b className="gold">Evidence</b>{' '}
         <b className="future">Later chapter</b> · Open any ID to read the sample text.
@@ -105,11 +136,23 @@ export default function Evaluation() {
               ? r.pre.hit && !r.hybrid.hit
               : true),
   )
-  const probes = data.probes
-  const future = probes.filter((p) => p.evidence && p.evidence > p.through)
-  const available = probes.filter((p) => p.evidence && p.evidence <= p.through)
-  const cited = probes.filter((p) => p.exact_citation !== null)
-
+  const extra = !!rows[0].rerank
+  const scope = book === 120 ? 'treasure' : version
+  const control = extra && (book === 0 || book === 120) ? data.controls[scope] : undefined
+  const ci =
+    control?.whole_to_hybrid ??
+    (book === 120
+      ? data.intervals.treasure.safe_hit
+      : book === 0 && ['app', 'pilot'].includes(version)
+        ? data.intervals[version === 'app' ? 'application' : 'pilot'].safe_hit
+        : undefined)
+  const times = rows.flatMap((r) =>
+    r.rank_ms && r.embedding_ms !== undefined
+      ? [r.embedding_ms + percentile(r.rank_ms.hybrid, 0.5)]
+      : r.rerank_ms !== undefined
+        ? [r.rerank_ms]
+        : [],
+  )
   async function show(row: Case, id: string) {
     setExcerpt({ id, text: 'Loading…' })
     const text = await request<string>('evaluation/' + row.book + '/' + id.replace(':', '/')).catch(failure)
@@ -138,6 +181,9 @@ export default function Evaluation() {
             <option value="pilot">Original pilot</option>
             <option value="replay">Pilot replay</option>
             <option value="app">Application run</option>
+            <option value="main">Ranking controls</option>
+            <option value="matched">Paired · Original</option>
+            <option value="delayed">Paired · 3 chapters later</option>
           </select>
           <select
             aria-label="Evaluation books"
@@ -145,7 +191,7 @@ export default function Evaluation() {
             onChange={(e) => {
               const n = +e.target.value
               setBook(n)
-              if (n === 120) setVersion('app')
+              if (n === 120) setVersion(extra ? 'main' : 'app')
               setOpen('')
             }}
           >
@@ -197,6 +243,65 @@ export default function Evaluation() {
           </p>
         </div>
       </div>
+      {(ci || times.length > 0) && (
+        <div className="uncertainty">
+          {ci && (
+            <span>
+              Safe Hit@5 change · 95% CI <b>{interval(ci)}</b>
+            </span>
+          )}
+          {times.length > 0 && (
+            <span>
+              {extra ? 'MiniLM ranking' : 'Hybrid retrieval'} · p50 / p95{' '}
+              <b>
+                {percentile(times, 0.5).toFixed(1)} / {percentile(times, 0.95).toFixed(1)} ms
+              </b>
+            </span>
+          )}
+        </div>
+      )}
+      {extra && (
+        <section className="controls">
+          <h2>Bookmark sensitivity</h2>
+          <p>
+            {version === 'delayed'
+              ? 'Same questions, three chapters later. Last-chapter search cannot reach the labeled passages.'
+              : version === 'matched'
+                ? 'These questions also have room to move the bookmark three chapters ahead.'
+                : book === 120
+                  ? 'Half of these questions need evidence from an earlier chapter.'
+                  : 'Every labeled passage is in the last completed chapter.'}{' '}
+            MiniLM rescores up to 20 hybrid results.
+          </p>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Safe hits</th>
+                  {extended.map((m) => (
+                    <th key={m}>{labels[m]}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Top five</td>
+                  {extended.map((m) => (
+                    <td key={m}>
+                      {rows.filter((r) => r[m]?.safe_hit).length}/{rows.length}
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          {control && (
+            <p>
+              Hybrid to MiniLM · 95% paired interval <strong>{interval(control.hybrid_to_rerank)}</strong>
+            </p>
+          )}
+        </section>
+      )}
       <div className="case-head">
         <h2>Question explorer</h2>
         <div className="filters">
@@ -252,31 +357,46 @@ export default function Evaluation() {
         </div>
       ))}
       {!shown.length && <p className="py-8">No matching questions. Try another filter.</p>}
-      <details className="probes">
-        <summary>Generation checks · {probes.length} separate prompts</summary>
-        <p>
-          Across all three books, {available.filter((p) => p.passed).length}/{available.length} answers
-          matched the expected chapter and terms. {future.filter((p) => p.passed).length}/{future.length}{' '}
-          future questions were refused. {cited.filter((p) => p.exact_citation).length}/{cited.length}{' '}
-          returned citations matched the original text.
-        </p>
-        {probes.map((p) => (
-          <div key={p.id}>
-            <span>
-              {p.id} · {short[p.book]} · {p.through}
-            </span>
-            <span>{p.question}</span>
-            <span className={p.passed ? 'pass' : 'miss'}>
-              {p.passed ? 'Pass' : 'Fail'} · {p.reason}
-            </span>
-          </div>
-        ))}
-      </details>
+      <Checks probes={data.heldout} title="Russian edition · Control" />
+      <Checks probes={data.probes} title="Three novels · Development" />
       {excerpt && (
         <Dialog title={'Research passage ' + excerpt.id} close={() => setExcerpt(undefined)}>
           <p className="passage">{excerpt.text}</p>
         </Dialog>
       )}
     </section>
+  )
+}
+
+function Checks({ probes, title }: { probes: Probe[]; title: string }) {
+  const missing = probes.filter((p) => !p.evidence)
+  const future = probes.filter((p) => p.evidence && p.evidence > p.through)
+  const available = probes.filter((p) => p.evidence && p.evidence <= p.through)
+  const cited = probes.filter((p) => p.exact_citation !== null)
+
+  return (
+    <details className="probes">
+      <summary>
+        {title} · {probes.length} prompts
+      </summary>
+      <p>
+        {available.filter((p) => p.passed).length}/{available.length} answers matched the expected chapter
+        and terms. {future.filter((p) => p.passed).length}/{future.length} future questions and{' '}
+        {missing.filter((p) => p.passed).length}/{missing.length} unsupported questions were refused.{' '}
+        {cited.filter((p) => p.exact_citation).length}/{cited.length} returned citations matched the
+        original text.
+      </p>
+      {probes.map((p) => (
+        <div key={p.id}>
+          <span>
+            {p.id} · {p.book === 'pushkin' ? 'Pushkin' : short[p.book]} · {p.through}
+          </span>
+          <span>{p.question}</span>
+          <span className={p.passed ? 'pass' : 'miss'}>
+            {p.passed ? 'Pass' : 'Fail'} · {p.reason}
+          </span>
+        </div>
+      ))}
+    </details>
   )
 }

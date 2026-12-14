@@ -6,6 +6,7 @@ import json
 import books
 import library
 import pilot
+import stress
 from report import get, methods, verify
 from samples import edition
 from study import SETS, bootstrap, describe
@@ -69,9 +70,42 @@ def compare(reference, replay):
         )
 
 
+def verify_controls(run):
+    assert run["revision"] == stress.REVISION and run["files"] == stress.FILES
+    rows = run["rows"]
+    assert run["intervals"] == stress.intervals(rows)
+    assert len(rows) == len({(r["id"], r["lag"]) for r in rows}) == 120
+    for number, labels in SETS.items():
+        source = get(f"experiments/app-{number}.json")
+        reference = {r["id"]: r for r in source["rows"]}
+        qs = {q["id"]: q for q in get(labels)}
+        for r in (row for row in rows if row["book"] == number):
+            q = qs[r["id"]]
+            old = reference[r["id"]]
+            assert r["lag"] in ([0] if number == 120 else [0, 3])
+            assert r["through"] == q["read_through"] + r["lag"] <= {11: 12, 55: 24, 120: 34}[number]
+            assert r["eligible_evidence"] == old["eligible_evidence"]
+            if not r["lag"]:
+                assert all(r[m] == old[m] for m in methods)
+            assert r["pool"][:5] == r["hybrid"]["ids"] and len(r["pool"]) <= 20
+            assert all(int(p.split(":")[0]) <= r["through"] for p in r["pool"])
+            assert all(int(p.split(":")[0]) == r["through"] for p in r["last"]["ids"])
+            pairs = zip(r["pool"], r["logits"], strict=True)
+            assert [p for p, _ in sorted(pairs, key=lambda pair: -pair[1])[:5]] == r["rerank"][
+                "ids"
+            ]
+            for m in [*methods, "last", "rerank"]:
+                ids = r[m]["ids"]
+                assert len(ids) == len(set(ids)) <= 5
+                docs = [{"id": p, "chapter": int(p.split(":")[0])} for p in ids]
+                assert r[m] == pilot.evaluate(docs, old["eligible_evidence"], r["through"])
+                assert m == "whole" or not r[m]["future"]
+
+
 def audit(live=False):
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled.")
+    verify_controls(get("experiments/stress.json"))
     original, app, indexes = [], [], {}
     for n, filename in SETS.items():
         qs = get(filename)
@@ -118,6 +152,36 @@ def audit(live=False):
             assert bootstrap(group, metric=metric) == intervals[name][metric]
         assert bootstrap(group, "pre") == intervals[name]["pre_to_hybrid"]
     prompts = get("experiments/probes.json")
+    control_labels = get("experiments/control.json")
+    if live:
+        from control import pushkin
+
+        russian = pushkin()
+        indexes["pushkin"] = {p["id"]: p for p in books.passages(russian.chapters)}
+    for version in (4, 5):
+        dev = get(f"experiments/generation-v{version}.json")
+        verify_generation(dev, prompts, indexes)
+        control = get(f"experiments/control-v{version}.json")
+        verify_generation(control, control_labels, indexes)
+        boundary = control["boundary"]
+        assert boundary["detected_chapters"] == 14
+        assert all(int(p.split(":")[0]) <= 12 for p in boundary["ranked_ids"])
+        assert boundary["response"]["source"] is None
+        if live:
+            assert control["corpus_sha256"] == pilot.sha("\n".join(russian.chapters))
+        print(
+            "Reader",
+            version,
+            "development",
+            sum(r["passed"] for r in dev["rows"]),
+            "control",
+            sum(r["passed"] for r in control["rows"]),
+        )
+    if live:
+        fresh_control = get(library.HOME / "control-run.json")
+        assert control["corpus_sha256"] == fresh_control["corpus_sha256"]
+        verify_generation(fresh_control, control_labels, indexes)
+        print("Live control", sum(r["passed"] for r in fresh_control["rows"]))
     for name in ("generation-v1", "generation-v2", "generation"):
         run = get(f"experiments/{name}.json")
         verify_generation(run, prompts, indexes)

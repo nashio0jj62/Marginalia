@@ -166,7 +166,7 @@ def test_end_to_end_bookmark_and_history(client, monkeypatch):
         return {"sentence": 2, "answer": "treasure"}
 
     monkeypatch.setattr(reader, "select", select)
-    monkeypatch.setattr(reader, "generate", lambda *_: {"supported": True})
+    monkeypatch.setattr(reader, "generate", lambda _, data, schema: {"evidence": data["quote"]})
     for n, query, answer in [
         (1, "What did I see?", "I saw rain."),
         (2, "What did we find?", "We found treasure."),
@@ -202,6 +202,18 @@ def test_study_pages(client):
     result = client.get("/api/evaluation").json()
     assert sum(len(s["rows"]) for s in result["studies"] if s["name"] == "pilot") == 60
     assert len(result["probes"]) == 16
+    assert len(result["heldout"]) == 12
+    groups = {
+        name: {r["id"]: r for s in result["studies"] if s["name"] == name for r in s["rows"]}
+        for name in ("matched", "delayed")
+    }
+    assert len(groups["matched"]) == len(groups["delayed"]) == 48
+    for key, row in groups["delayed"].items():
+        original = groups["matched"][key]
+        assert row["through"] == original["through"] + 3
+        assert row["question"] == original["question"]
+        assert row["whole"]["ids"] == original["whole"]["ids"]
+        assert not row["last"]["hit"]
     assert client.get("/api/report").text.count("\n## ") == 14
 
 

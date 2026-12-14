@@ -62,11 +62,11 @@ def run():
         corpus_sha256=pilot.sha("\n".join(sample.chapters)),
         passages=len(books.passages(sample.chapters)),
     )
-    result["boundary"] = dict(
-        detected_chapters=len(book.chapters),
-        ranked_ids=[d["id"] for d in docs],
-        response=reader.answer(fixture["question"], docs, fixture["bookmark"]),
-    )
+    result["boundary"] = {
+        "detected_chapters": len(book.chapters),
+        "ranked_ids": [d["id"] for d in docs],
+        "response": reader.answer(fixture["question"], docs, fixture["bookmark"]),
+    }
     (library.HOME / "control-run.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8"
     )

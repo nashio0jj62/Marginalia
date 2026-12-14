@@ -740,6 +740,33 @@ blockquote {
   margin-top: 12px;
   font-size: 14px;
 }
+.uncertainty {
+  padding: 14px 18px;
+  display: flex;
+  gap: 12px 32px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+  background: var(--light);
+}
+.uncertainty b {
+  margin-left: 6px;
+  font-weight: 600;
+}
+.controls {
+  margin-top: 28px;
+  min-width: 0;
+}
+.controls h2 {
+  margin-bottom: 8px;
+}
+.controls table {
+  text-align: left;
+  white-space: nowrap;
+}
+.controls td:nth-last-child(-n + 3) {
+  font-weight: 650;
+}
 .case-head {
   margin-top: 34px;
 }

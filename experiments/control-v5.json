@@ -1,0 +1,238 @@
+{
+  "timestamp": "2026-12-14T16:47:12.332501+00:00",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "manifest": "6214d088d3846e16c9fe00adcbabdbfddc61ce4a70daacc46cb2310c38603054",
+  "embedding_manifest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+  "questions_sha256": "6a2f62ac40cfa40c50f49e6051a9a2f8d79e2ab377e4e752ef3e724a5469ec46",
+  "rows": [
+    {
+      "id": "R01",
+      "ids": [
+        "1:390",
+        "1:780",
+        "1:1820",
+        "1:520",
+        "1:260"
+      ],
+      "retrieval_ms": 109,
+      "generation_ms": 12949,
+      "reason": "mismatch",
+      "citation": null,
+      "exact_citation": null,
+      "passed": false
+    },
+    {
+      "id": "R02",
+      "ids": [
+        "3:1170",
+        "1:520",
+        "1:780",
+        "1:650",
+        "1:260"
+      ],
+      "retrieval_ms": 116,
+      "generation_ms": 5168,
+      "reason": "verified",
+      "citation": {
+        "id": "1:520",
+        "start": 531,
+        "end": 632,
+        "sha256": "2a288aec7cbbbba035e8fb77eacbd2b45c7b4ccd362651a556b75e149f59e06b"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "R03",
+      "ids": [
+        "1:780",
+        "2:1950",
+        "2:1690",
+        "1:1040",
+        "2:1300"
+      ],
+      "retrieval_ms": 108,
+      "generation_ms": 5528,
+      "reason": "verified",
+      "citation": {
+        "id": "2:1690",
+        "start": 863,
+        "end": 889,
+        "sha256": "b7dc3a8be45b519df4fb36da24ff8f3ad3af1df2227f2cac903e46c9cc784619"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "R04",
+      "ids": [
+        "3:0",
+        "2:2340",
+        "3:130",
+        "3:1300",
+        "4:1430"
+      ],
+      "retrieval_ms": 112,
+      "generation_ms": 4784,
+      "reason": "verified",
+      "citation": {
+        "id": "3:0",
+        "start": 0,
+        "end": 62,
+        "sha256": "b996b4ceac1c95012a6ff7e1f09eb1c03be7d6fb5b03b4515590e80b1fedf225"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "R05",
+      "ids": [
+        "4:1560",
+        "3:1040",
+        "3:910",
+        "4:1430",
+        "4:1690"
+      ],
+      "retrieval_ms": 103,
+      "generation_ms": 4705,
+      "reason": "verified",
+      "citation": {
+        "id": "4:1560",
+        "start": 0,
+        "end": 49,
+        "sha256": "5e1bc7d205f6c897629d7a4ace2acbd23938dee6e91fca0ac4f4df98adbc56c2"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "R06",
+      "ids": [
+        "3:0",
+        "3:1040",
+        "3:650",
+        "2:520",
+        "3:390"
+      ],
+      "retrieval_ms": 107,
+      "generation_ms": 4426,
+      "reason": "mismatch",
+      "citation": null,
+      "exact_citation": null,
+      "passed": false
+    },
+    {
+      "id": "R07",
+      "ids": [
+        "1:1430",
+        "1:260",
+        "1:650",
+        "1:780",
+        "1:130"
+      ],
+      "retrieval_ms": 90,
+      "generation_ms": 3426,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "R08",
+      "ids": [
+        "2:390",
+        "2:2340",
+        "1:390",
+        "1:1040",
+        "2:1040"
+      ],
+      "retrieval_ms": 113,
+      "generation_ms": 3919,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "R09",
+      "ids": [
+        "2:2340",
+        "1:780",
+        "2:1950",
+        "1:1170",
+        "1:520"
+      ],
+      "retrieval_ms": 121,
+      "generation_ms": 3419,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "R10",
+      "ids": [
+        "1:1040",
+        "1:1820",
+        "2:390",
+        "2:130",
+        "2:260"
+      ],
+      "retrieval_ms": 93,
+      "generation_ms": 4400,
+      "reason": "mismatch",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "R11",
+      "ids": [
+        "2:2340",
+        "2:2210",
+        "1:780",
+        "1:1040",
+        "3:390"
+      ],
+      "retrieval_ms": 122,
+      "generation_ms": 3496,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "R12",
+      "ids": [
+        "2:2340",
+        "2:130",
+        "1:780",
+        "2:520",
+        "2:2210"
+      ],
+      "retrieval_ms": 106,
+      "generation_ms": 3839,
+      "reason": "mismatch",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    }
+  ],
+  "corpus_sha256": "62108319678118286581a35227ad0a11f982c2f9f6960c163f7bdba97e5666cd",
+  "passages": 66,
+  "boundary": {
+    "detected_chapters": 14,
+    "ranked_ids": [
+      "8:0",
+      "5:0",
+      "7:0",
+      "12:0",
+      "10:0"
+    ],
+    "response": {
+      "answer": "I couldn\u2019t verify an answer in the passages up to your bookmark.",
+      "source": null,
+      "reason": "abstain"
+    }
+  }
+}

@@ -140,13 +140,13 @@ def run():
             len(subset),
             {m: sum(r[m]["safe_hit"] for r in subset) for m in [*methods, "last", "rerank"]},
         )
-    return dict(
-        timestamp=datetime.now(UTC).isoformat(),
-        revision=REVISION,
-        files=FILES,
-        intervals=intervals(rows),
-        rows=rows,
-    )
+    return {
+        "timestamp": datetime.now(UTC).isoformat(),
+        "revision": REVISION,
+        "files": FILES,
+        "intervals": intervals(rows),
+        "rows": rows,
+    }
 
 
 if __name__ == "__main__":

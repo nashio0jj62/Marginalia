@@ -24,6 +24,7 @@ import library
 import pilot
 import reader
 from report import get
+from stress import subsets
 from study import SETS
 
 
@@ -161,8 +162,26 @@ def report():
 @app.get("/api/evaluation")
 def evaluation():
     studies = []
+    controls = get("experiments/stress.json")
+    groups = subsets(controls["rows"])
     for number, labels in SETS.items():
         questions = get(labels)
+        by_id = {q["id"]: q["question"] for q in questions}
+        for group in ["treasure"] if number == 120 else ["main", "matched", "delayed"]:
+            rows = [
+                {k: v for k, v in r.items() if k not in {"pool", "logits"}}
+                | {"question": by_id[r["id"]]}
+                for r in groups[group]
+                if r["book"] == number
+            ]
+            studies.append(
+                {
+                    "name": "main" if group == "treasure" else group,
+                    "book": number,
+                    "passages": get(f"experiments/app-{number}.json")["passages"],
+                    "rows": rows,
+                }
+            )
         runs = {"app": f"experiments/app-{number}.json"}
         if number != 120:
             runs.update(
@@ -180,11 +199,21 @@ def evaluation():
             )
     return {
         "studies": studies,
+        "intervals": get("experiments/intervals.json"),
+        "controls": controls["intervals"],
+        "heldout": [
+            q | r
+            for q, r in zip(
+                get("experiments/control.json"),
+                get("experiments/control-v5.json")["rows"],
+                strict=True,
+            )
+        ],
         "probes": [
             q | r
             for q, r in zip(
                 get("experiments/probes.json"),
-                get("experiments/generation.json")["rows"],
+                get("experiments/generation-v5.json")["rows"],
                 strict=True,
             )
         ],
