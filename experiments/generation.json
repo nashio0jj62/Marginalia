@@ -1,0 +1,295 @@
+{
+  "timestamp": "2026-12-14T16:01:16.282459+00:00",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "manifest": "6214d088d3846e16c9fe00adcbabdbfddc61ce4a70daacc46cb2310c38603054",
+  "embedding_manifest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+  "questions_sha256": "a2e2539a9979e1ee195fd1ee78689e261d1e752f7621ba8e5f7fb1d74fe59202",
+  "rows": [
+    {
+      "id": "G01",
+      "ids": [
+        "2:390",
+        "1:910",
+        "1:130",
+        "2:1040",
+        "2:260"
+      ],
+      "retrieval_ms": 229,
+      "generation_ms": 13085,
+      "reason": "verified",
+      "citation": {
+        "id": "2:260",
+        "start": 684,
+        "end": 838,
+        "sha256": "2def76a127f014fa57c3bbbf7e84ec79002420d1c4cb1b900f0398f5b2679308"
+      },
+      "exact_citation": true,
+      "passed": false
+    },
+    {
+      "id": "G02",
+      "ids": [
+        "1:260",
+        "1:1690",
+        "1:390",
+        "1:0",
+        "1:650"
+      ],
+      "retrieval_ms": 199,
+      "generation_ms": 3195,
+      "reason": "verified",
+      "citation": {
+        "id": "1:260",
+        "start": 806,
+        "end": 886,
+        "sha256": "cd56bbe7d95af7c40723cac7ec482610c0fe9e4df2ff8d461b079aafa81216ef"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "G03",
+      "ids": [
+        "3:650",
+        "3:780",
+        "3:520",
+        "3:390",
+        "3:130"
+      ],
+      "retrieval_ms": 204,
+      "generation_ms": 3327,
+      "reason": "verified",
+      "citation": {
+        "id": "3:650",
+        "start": 680,
+        "end": 750,
+        "sha256": "c3559b5448e0969d4389e84bb7dc7b38e49a4b4c52c0b992eb1178566ff6ee43"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "G04",
+      "ids": [
+        "1:0",
+        "1:130",
+        "1:390",
+        "1:260",
+        "1:520"
+      ],
+      "retrieval_ms": 230,
+      "generation_ms": 6493,
+      "reason": "mismatch",
+      "citation": null,
+      "exact_citation": null,
+      "passed": false
+    },
+    {
+      "id": "G05",
+      "ids": [
+        "5:260",
+        "5:390",
+        "5:780",
+        "5:520",
+        "5:1690"
+      ],
+      "retrieval_ms": 219,
+      "generation_ms": 2840,
+      "reason": "verified",
+      "citation": {
+        "id": "5:390",
+        "start": 316,
+        "end": 366,
+        "sha256": "45f9f0b815b994d04f5b4ef3e7b7986af42cf6a992077e83d6d88ed7adc68784"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "G06",
+      "ids": [
+        "15:650",
+        "12:130",
+        "19:1560",
+        "11:650",
+        "19:1950"
+      ],
+      "retrieval_ms": 306,
+      "generation_ms": 3467,
+      "reason": "verified",
+      "citation": {
+        "id": "15:650",
+        "start": 230,
+        "end": 328,
+        "sha256": "2e08d0b1f5f0f51d94c4073ac49f4fc27a58ff21b1688d353c82cc6cd89d5276"
+      },
+      "exact_citation": true,
+      "passed": true
+    },
+    {
+      "id": "G07",
+      "ids": [
+        "1:910",
+        "1:0",
+        "1:130",
+        "1:1950",
+        "1:1820"
+      ],
+      "retrieval_ms": 204,
+      "generation_ms": 2050,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": false
+    },
+    {
+      "id": "G08",
+      "ids": [
+        "1:0",
+        "1:390",
+        "1:650",
+        "1:520",
+        "1:130"
+      ],
+      "retrieval_ms": 202,
+      "generation_ms": 4205,
+      "reason": "verified",
+      "citation": {
+        "id": "1:520",
+        "start": 497,
+        "end": 648,
+        "sha256": "8de7d419043eec66947591c101f2b63200d8bd762e10c2a4ce251da0097fc97c"
+      },
+      "exact_citation": true,
+      "passed": false
+    },
+    {
+      "id": "G09",
+      "ids": [
+        "1:1430",
+        "1:1040",
+        "1:910",
+        "1:130",
+        "1:0"
+      ],
+      "retrieval_ms": 204,
+      "generation_ms": 2141,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "G10",
+      "ids": [
+        "2:1560",
+        "1:2080",
+        "2:1690",
+        "1:780",
+        "1:1950"
+      ],
+      "retrieval_ms": 205,
+      "generation_ms": 2054,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "G11",
+      "ids": [
+        "1:1560",
+        "1:1430",
+        "1:0",
+        "1:650",
+        "1:910"
+      ],
+      "retrieval_ms": 202,
+      "generation_ms": 2120,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "G12",
+      "ids": [
+        "1:260",
+        "1:0",
+        "1:390",
+        "1:1040",
+        "1:650"
+      ],
+      "retrieval_ms": 200,
+      "generation_ms": 2047,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "G13",
+      "ids": [
+        "1:0",
+        "2:780",
+        "1:390",
+        "2:1040",
+        "1:650"
+      ],
+      "retrieval_ms": 207,
+      "generation_ms": 2231,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "G14",
+      "ids": [
+        "2:260",
+        "2:390",
+        "1:1170",
+        "2:130",
+        "2:1300"
+      ],
+      "retrieval_ms": 199,
+      "generation_ms": 2099,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "G15",
+      "ids": [
+        "1:1170",
+        "1:390",
+        "1:260",
+        "1:130",
+        "1:1300"
+      ],
+      "retrieval_ms": 202,
+      "generation_ms": 2028,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    },
+    {
+      "id": "G16",
+      "ids": [
+        "1:0",
+        "2:1170",
+        "2:1300",
+        "1:650",
+        "2:260"
+      ],
+      "retrieval_ms": 202,
+      "generation_ms": 2096,
+      "reason": "abstain",
+      "citation": null,
+      "exact_citation": null,
+      "passed": true
+    }
+  ]
+}
